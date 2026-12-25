@@ -10,6 +10,7 @@ authors:
 - "Tiancai Zhang"
 date: "2019-12-01T00:00:00Z"
 doi: "10.3788/aos201939.0712008"
+publication_language: "en"
 publication_types: ["article-journal"]
 publication: "*Acta Optica Sinica* 39(7), 0712008"
 abstract: >-

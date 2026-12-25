@@ -1,5 +1,5 @@
 ---
-title: "强自旋-轨道耦合下 Ba$^{+}$ 与 Li 碰撞中的磁 Feshbach 共振"
+title: "Magnetic Feshbach resonances in Ba$^{+}$ + Li collisions due to strong spin-orbit coupling"
 authors:
 - "Masato Morita"
 - "Joachim Siemund"
@@ -14,12 +14,20 @@ authors:
 - "Michał Tomza"
 date: "2025-07-17T00:00:00Z"
 doi: "10.48550/arxiv.2507.12936"
+publication_language: "en"
 publication_types: ["preprint"]
 publication: "*arXiv:2507.12936*"
 abstract: >-
-  我们报道了在超冷 $^{138}$Ba$^{+}$ 与 $^{6}$Li 碰撞中，磁 Feshbach 共振谱对 Li 初始超精细-Zeeman
-  态的强烈依赖。尽管最低的两个态具有相似的电子自旋特性，实验测得的共振数目和分布却显著不同。为解释这一现象，我们建立了一个全面而通用的计算模型，并用实验谱中的关键统计特征进行校准。我们确认强自旋-轨道耦合会显著改变共振分布，使可分辨共振数目增加。该模型能够复现
-  Li 最低态对应谱的统计性质，但对次低态仍有困难——实验上该态观测到的共振数目明显更少。
+  We report a pronounced dependence of magnetic Feshbach resonance spectra on the initial
+  hyperfine-Zeeman state of Li in ultracold $^{138}$Ba$^{+}$ + $^{6}$Li collisions. The
+  measured number and distribution of resonances differ significantly between the two
+  lowest states despite their similar electron spin character. We address this puzzle by
+  developing a comprehensive yet generic computational model calibrated against key
+  statistical features in the experimental spectrum. We confirm that strong spin-orbit
+  coupling induces essential changes in the distribution of resonances, leading to an
+  increase in the number of resolvable resonances. Our model reproduces the statistics of
+  the spectrum with the lowest Li state but struggles with the second-lowest state, where
+  a significantly smaller number of resonances is experimentally observed.
 tags: ["atom-ion","bali","freiburg"]
 featured: false
 image:

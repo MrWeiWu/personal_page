@@ -11,6 +11,7 @@ authors:
 - "Tiancai Zhang"
 date: "2020-04-01T00:00:00Z"
 doi: "10.1063/5.0001637"
+publication_language: "en"
 publication_types: ["article-journal"]
 publication: "*Review of Scientific Instruments* 91(4), 043104"
 abstract: >-

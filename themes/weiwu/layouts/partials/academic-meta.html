@@ -135,7 +135,7 @@
     "isPartOf" (dict "@type" "Periodical" "name" $journalTitle)
     "url" .Permalink
     "description" $articleDescription
-    "inLanguage" (.Language.Locale | default .Language.Lang)
+    "inLanguage" (.Params.publication_language | default "en")
   -}}
   {{- with .Params.doi -}}
     {{- $article = merge $article (dict "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" .) "sameAs" (printf "https://doi.org/%s" .)) -}}

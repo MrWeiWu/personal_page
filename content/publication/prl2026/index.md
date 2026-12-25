@@ -11,6 +11,7 @@ authors:
 - "Tobias Schaetz"
 date: "2026-12-01T00:00:00Z"
 doi: "10.1103/73fz-pvfw"
+publication_language: "en"
 publication_types: ["article-journal"]
 publication: "*Physical Review Letters* 137(23), 233402"
 abstract: >-

@@ -14,6 +14,7 @@ authors:
 - "Michał Tomza"
 date: "2025-07-17T00:00:00Z"
 doi: "10.48550/arxiv.2507.12936"
+publication_language: "en"
 publication_types: ["preprint"]
 publication: "*arXiv:2507.12936*"
 abstract: >-

@@ -1,5 +1,5 @@
 ---
-title: "原子-离子 Feshbach 共振中的量子统计效应"
+title: "Quantum Statistics on Atom-Ion Feshbach Resonances"
 authors:
 - "Joachim Siemund"
 - "Fabian Thielemann"
@@ -11,11 +11,25 @@ authors:
 - "Tobias Schaetz"
 date: "2026-12-01T00:00:00Z"
 doi: "10.1103/73fz-pvfw"
+publication_language: "en"
 publication_types: ["article-journal"]
 publication: "*Physical Review Letters* 137(23), 233402"
 abstract: >-
-  我们研究了单个 ${\mathrm{Ba}}^{+}$ 离子浸入双组分 Li 费米气体、靠近原子-离子 Feshbach
-  共振时，两体与三体复合之间的相互作用。通过在恒定密度和温度下调节费米气体的内态组分，我们分离出量子统计在原子-原子-离子碰撞中的作用。测得的离子损失率对内态组分表现出显著的非线性依赖，表明涉及全同费米子的复合通道在实验可观测层面就已受到抑制。这些观测与两步复合图像以及绝热超球坐标方法一致：反对称化限制了可用的入射通道，并在不可区分的复合路径之间产生干涉。我们的工作确立原子-离子体系作为通过量子统计调控三体碰撞的平台，并表明交换对称效应即使在热平均掩盖离心势垒阈值规律的情况下依然稳健。
+  We investigate the interplay of two-body and three-body recombination in a hybrid
+  atom-ion system consisting of a single trapped ${\mathrm{Ba}}^{+}$ ion immersed in a
+  two-component Fermi gas of Li atoms near an atom-ion Feshbach resonance. By tuning the
+  internal state composition of the Fermi gas at constant density and temperature, we
+  isolate the role of quantum statistics in atom-atom-ion collisions. The measured ion
+  loss rate exhibits a pronounced nonlinear dependence on internal state composition,
+  revealing a reduced contribution of recombination pathways involving identical fermions
+  already at the level of experimental observables. The observations are consistent with a
+  two-step recombination picture and an adiabatic hyperspherical approach, where
+  antisymmetrization restricts the available entrance channels and gives rise to
+  interference between indistinguishable recombination pathways. Our Letter establishes
+  atom-ion systems as a platform for controlling three-body collisions via quantum
+  statistics and demonstrates that exchange-symmetry effects remain robust even under
+  thermal averaging that obscures the underlying threshold-law behavior arising from
+  centrifugal barriers.
 tags: ["atom-ion","bali","freiburg","quantum-statistics"]
 featured: false
 image:

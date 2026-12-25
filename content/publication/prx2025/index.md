@@ -11,6 +11,7 @@ authors:
 - "Tobias Schaetz"
 date: "2025-03-07T00:00:00Z"
 doi: "10.1103/physrevx.15.011051"
+publication_language: "en"
 publication_types: ["article-journal"]
 publication: "*Physical Review X* 15(1), 011051"
 abstract: >-

@@ -10,6 +10,7 @@ authors:
 - "Tiancai Zhang"
 date: "2019-04-01T00:00:00Z"
 doi: "10.7567/1347-4065/ab08cd"
+publication_language: "en"
 publication_types: ["article-journal"]
 publication: "*Japanese Journal of Applied Physics* 58(4), 042002"
 abstract: >-

@@ -30,8 +30,7 @@
     "image": {
       "alt_text": "Plot of Ba+ ion survival probability versus magnetic field, with panels (a)-(d) showing the Li hyperfine-state dependence of the atom-ion Feshbach resonance spectrum."
     },
-    "title_zh": "强自旋-轨道耦合下 Ba$^{+}$ 与 Li 碰撞中的磁 Feshbach 共振",
-    "abstract_zh": "我们报道了在超冷 $^{138}$Ba$^{+}$ 与 $^{6}$Li 碰撞中，磁 Feshbach 共振谱对 Li 初始超精细-Zeeman 态的强烈依赖。尽管最低的两个态具有相似的电子自旋特性，实验测得的共振数目和分布却显著不同。为解释这一现象，我们建立了一个全面而通用的计算模型，并用实验谱中的关键统计特征进行校准。我们确认强自旋-轨道耦合会显著改变共振分布，使可分辨共振数目增加。该模型能够复现 Li 最低态对应谱的统计性质，但对次低态仍有困难——实验上该态观测到的共振数目明显更少。"
+    "publication_language": "en"
   },
   "10.3788/aos201939.0712008": {
     "slug": "gxxb19",
@@ -58,7 +57,8 @@
     "image": {
       "alt_text": "Illustration of a green laser beam passing through three optical lenses against a dark blue network background.",
       "caption": "Image credit: [**Shanxi University**](https://www.opticsjournal.net/upload/issue/m00006/2019/39/7_pic_small.jpg)"
-    }
+    },
+    "publication_language": "en"
   },
   "10.3788/aos202141.0127001": {
     "slug": "gxxb21",
@@ -83,7 +83,8 @@
     "featured": false,
     "image": {
       "alt_text": "Schematic of the micro-optical Fabry-Perot cavity setup, including the optical path, laser locking, and the atom-cavity interface."
-    }
+    },
+    "publication_language": "en"
   },
   "10.7567/1347-4065/ab08cd": {
     "slug": "jjap19",
@@ -111,7 +112,8 @@
     "featured": false,
     "image": {
       "alt_text": "Measured 7S hyperfine spectrum of a single trapped cesium atom, with an inset showing the 6S-7S two-photon excitation scheme."
-    }
+    },
+    "publication_language": "en"
   },
   "10.1103/physrevlett.123.253602": {
     "slug": "prl2019",
@@ -139,7 +141,8 @@
     "featured": false,
     "image": {
       "alt_text": "Energy-level diagram and calculated differential light shift for microwave transitions of optically trapped atoms, showing the magic frequency-intensity condition."
-    }
+    },
+    "publication_language": "en"
   },
   "10.1103/73fz-pvfw": {
     "slug": "prl2026",
@@ -171,8 +174,7 @@
       "alt_text": "Polarization-dependent ion loss near an atom-ion Feshbach resonance: trap schematic, spin-state configuration, and Ba+ survival probability as a function of magnetic field.",
       "caption": "Polarization-dependent ion loss induced by an atom-ion Feshbach resonance."
     },
-    "title_zh": "原子-离子 Feshbach 共振中的量子统计效应",
-    "abstract_zh": "我们研究了单个 ${\\mathrm{Ba}}^{+}$ 离子浸入双组分 Li 费米气体、靠近原子-离子 Feshbach 共振时，两体与三体复合之间的相互作用。通过在恒定密度和温度下调节费米气体的内态组分，我们分离出量子统计在原子-原子-离子碰撞中的作用。测得的离子损失率对内态组分表现出显著的非线性依赖，表明涉及全同费米子的复合通道在实验可观测层面就已受到抑制。这些观测与两步复合图像以及绝热超球坐标方法一致：反对称化限制了可用的入射通道，并在不可区分的复合路径之间产生干涉。我们的工作确立原子-离子体系作为通过量子统计调控三体碰撞的平台，并表明交换对称效应即使在热平均掩盖离心势垒阈值规律的情况下依然稳健。"
+    "publication_language": "en"
   },
   "10.1103/physrevx.15.011051": {
     "slug": "prx2025",
@@ -202,8 +204,7 @@
     "image": {
       "alt_text": "Ba+ ion survival probability as a function of interaction magnetic field, with an inset showing the collision-rate dependence on collision energy."
     },
-    "title_zh": "探索 s 波极限以下的原子-离子 Feshbach 共振",
-    "abstract_zh": "将单个囚禁离子嵌入量子气体形成的混合体系，是开展量子模拟和研究超冷区长程相互作用的重要平台。Feshbach 共振使我们能够实验调控原子-离子相互作用的性质和强度。然而，原子-离子 Feshbach 谱相当复杂，例如来自二阶自旋-轨道耦合的贡献，因此需要对其共振性质（如参与的开通道分波）有细致的实验理解。本工作中，我们将单个钡（Ba$^{+}$）离子浸入自旋极化在超精细基态的锂（Li）原子气体中，研究磁可调原子-离子 Feshbach 共振对碰撞能量的依赖。我们实现了对 Ba$^{+}$ 离子动能的精细控制，并利用它研究从多分波到少分波区域过渡时的三体复合，该过渡表现为共振损失突然增加。在平均每高斯 0.58(1) 个共振的密集谱中，我们选取一个孤立窄峰，并将其表征为 s 波共振。我们提出了一个量子复合模型，用以将其与更高分波共振区分开。此外，在最低碰撞能量下无明显损失的一段磁场范围内，我们识别出一个更高分波共振：只有当能量提高到 s 波极限附近时，它才出现并达到峰值。我们的结果演示了混合原子-离子囚禁体系能够达到远在超冷区的碰撞能量，并且离子动能可用于将碰撞复合物调至共振；这为在磁场变化会损害相干性的场景中实现相互作用的快速调控铺平了道路。"
+    "publication_language": "en"
   },
   "10.1063/5.0001637": {
     "slug": "rsi20",
@@ -232,6 +233,7 @@
     "featured": false,
     "image": {
       "alt_text": "Performance of the long-working-distance objective: modulation transfer function, Strehl ratio, resolution test image, and focal spot profiles."
-    }
+    },
+    "publication_language": "en"
   }
 }

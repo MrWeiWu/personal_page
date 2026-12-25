@@ -127,6 +127,7 @@ function buildFrontMatter({
   authors,
   date,
   doi,
+  publicationLanguage,
   types,
   publication,
   abstract,
@@ -142,6 +143,7 @@ function buildFrontMatter({
     ...authors.map((author) => `- ${JSON.stringify(author)}`),
     `date: ${JSON.stringify(date)}`,
     `doi: ${JSON.stringify(doi)}`,
+    `publication_language: ${JSON.stringify(publicationLanguage)}`,
     `publication_types: ${JSON.stringify(types)}`,
     `publication: ${JSON.stringify(publication)}`,
   ];
@@ -287,8 +289,7 @@ async function main() {
     const tags = override.tags || [];
     const featured = override.featured === true;
     const image = override.image || {};
-    const titleZh = override.title_zh || title;
-    const abstractZh = override.abstract_zh !== undefined ? override.abstract_zh : abstract;
+    const publicationLanguage = override.publication_language || work.language || "en";
     const year = override.year || date.slice(0, 4);
     const generatedSlug = (() => {
       const first = (authors[0] || "anon").trim().split(/\s+/).pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "anon";
@@ -307,6 +308,7 @@ async function main() {
       authors,
       date: `${date}T00:00:00Z`,
       doi,
+      publicationLanguage,
       types,
       publication,
       abstract,
@@ -315,27 +317,14 @@ async function main() {
       featured,
       image,
     });
-    const zhFrontMatterText = buildFrontMatter({
-      title: titleZh,
-      authors,
-      date: `${date}T00:00:00Z`,
-      doi,
-      types,
-      publication,
-      abstract: abstractZh,
-      urlPdf,
-      tags,
-      featured,
-      image,
-    });
     const cite = buildCite({ title, authors, work, year, doi, publication });
 
     mkdirSync(targetDir, { recursive: true });
+    mkdirSync(zhTargetDir, { recursive: true });
     writeFileSync(join(targetDir, "index.md"), frontMatterText);
     writeFileSync(join(targetDir, "cite.bib"), cite);
-
-    mkdirSync(zhTargetDir, { recursive: true });
-    writeFileSync(join(zhTargetDir, "index.md"), zhFrontMatterText);
+    // Both language sites display the same original-language publication record.
+    writeFileSync(join(zhTargetDir, "index.md"), frontMatterText);
     writeFileSync(join(zhTargetDir, "cite.bib"), cite);
 
     if (existingSlug) {
