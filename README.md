@@ -2,7 +2,8 @@
 
 [![Website](https://img.shields.io/badge/Website-weiwu.org-1F425F)](https://weiwu.org/)
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--7762--8221-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-7762-8221)
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE.md)
+[![Code: MITNC-1.0](https://img.shields.io/badge/Code-MITNC--1.0-red.svg)](LICENSE.md)
+[![Content: CC BY 4.0](https://img.shields.io/badge/Content-CC%20BY%204.0-4C51BF.svg)](LICENSE-WRITINGS.md)
 [![Built with Hugo](https://img.shields.io/badge/Built%20with-Hugo-FF4088?logo=hugo&logoColor=white)](https://gohugo.io/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Language: English | 中文](https://img.shields.io/badge/Language-English%20%7C%20%E4%B8%AD%E6%96%87-4C51BF)](https://weiwu.org/)
@@ -63,4 +64,12 @@ Scholar 指标在构建前由 `scripts/update-metrics.mjs` 自动更新：脚本
 
 ## 许可
 
-本项目遵循 **MITNC-1.0** 协议，详情见 [LICENSE.md](LICENSE.md)。第三方组件许可声明见 [NOTICE.md](NOTICE.md)。
+本站按内容类型分别授权：
+
+| 内容 | 许可 |
+| --- | --- |
+| 网站源码 | [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE.md) |
+| 原创署名内容 | [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-WRITINGS.md) |
+| 研究论文（`content/publication/`） | 受适用的投稿、期刊与出版条款约束，本站不另行授权 |
+| 非原创文章 | 原作者及相应权利人保留所有权利 |
+| 第三方组件与图片 | 各自的许可或权利人，见 [NOTICE.md](NOTICE.md) |

@@ -1017,6 +1017,7 @@ button {
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem 1rem;
   justify-content: space-between;
   margin-top: 2.25rem;
@@ -1037,16 +1038,33 @@ button {
   color: var(--color-link);
 }
 
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  align-self: center;
+}
+
 .footer-badge {
   display: inline-flex;
-  align-self: center;
+  align-items: center;
   line-height: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.footer-badge:hover {
+  opacity: 0.82;
+  transform: translateY(-1px);
 }
 
 .footer-badge img {
   display: block;
-  width: 28px;
   height: 28px;
+  width: auto;
 }
 
 .search-modal {
@@ -2558,5 +2576,9 @@ dialog.dialog::backdrop {
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer-badges {
+    justify-content: flex-start;
   }
 }

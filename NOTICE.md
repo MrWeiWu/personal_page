@@ -1,8 +1,18 @@
 # Third-party notices
 
-The MITNC-1.0 (MIT + NO CLAUDE) License in [LICENSE.md](LICENSE.md) applies
-to Wei Wu's original contributions. Third-party components in this repository
-remain under their original licenses.
+The website source code is licensed under the MIT + NO CLAUDE License
+(MITNC-1.0) in [LICENSE.md](LICENSE.md). Wei Wu's original bylined content is
+licensed under CC BY 4.0 in [LICENSE-WRITINGS.md](LICENSE-WRITINGS.md).
+Research papers and other publication material remain under their applicable
+submission, journal, and publisher terms. Non-original articles remain with
+their original authors and other rights holders. Third-party components remain
+under their original terms.
+
+## Research papers
+
+Research papers, their abstracts, figures, PDFs, and other publication
+material in `content/publication/` are subject to the applicable submission,
+journal, and publisher rules and are not licensed under either site license.
 
 ## Icons
 
@@ -14,6 +24,11 @@ The footer icon and README badge are from
 the MIT + NO CLAUDE License (MITNC-1.0). A copy of that license is included at
 [static/badges/declauded/LICENSE.md](static/badges/declauded/LICENSE.md).
 
+The footer CC BY 4.0 badge is the official Creative Commons license button from
+<https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by.svg>. The
+Creative Commons name and button are trademarks of Creative Commons, used
+under its [Trademark Policy](https://creativecommons.org/policies/) to link to
+the [CC BY 4.0 license deed](https://creativecommons.org/licenses/by/4.0/).
 
 ## Fonts
 

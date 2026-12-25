@@ -13,6 +13,8 @@ projects: []
 > **A note on the text**  
 > This is a literary translation of an edited transcript of the lecture Yang Chen-Ning gave at Shanxi University on 4 September 2017. The Chinese text was prepared from the live recording; repetitions, false starts, and filler words were removed, and names, technical terms, and award citations were checked. It is an edited transcript, not a verbatim record, and it has not been reviewed by Professor Yang; it is offered here for study and reference. The English translation is literary rather than literal: I have tried to keep the warmth, cadence, and occasional humor of the spoken voice, while letting the prose move at the pace of an essay.  
 > 中文原文：[20世纪物理学的三个主旋律](/zh/post/yang-three-melodies/)
+>
+> The Chinese transcript and English translation are by Wei Wu.
 
 ## Introduction by the Host
 

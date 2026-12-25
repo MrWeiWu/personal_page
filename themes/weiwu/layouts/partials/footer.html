@@ -33,8 +33,13 @@
   </div>
   <div class="container footer-bottom">
     <p>{{ replace $footer "{year}" (string now.Year) | safeHTML }}</p>
-    <a class="footer-badge" href="https://github.com/delip/declauded" target="_blank" rel="noopener" aria-label="declauded">
-      <img src="/badges/declauded/declauded-icon.svg" alt="declauded" width="28" height="28" loading="lazy">
-    </a>
+    <div class="footer-badges">
+      <a class="footer-badge" href="https://github.com/delip/declauded" target="_blank" rel="noopener" aria-label="declauded">
+        <img src="/badges/declauded/declauded-icon.svg" alt="declauded" width="28" height="28" loading="lazy">
+      </a>
+      <a class="footer-badge" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" aria-label="Creative Commons Attribution 4.0 International">
+        <img src="/badges/cc-by-4.0/cc-by.svg" alt="CC BY 4.0" width="80" height="28" loading="lazy">
+      </a>
+    </div>
   </div>
 </footer>

@@ -1,12 +1,12 @@
 # Crawling and AI usage policy for weiwu.org
 #
-# Original content on this site is licensed under the MIT + NO CLAUDE
-# License (MITNC-1.0). Section 2 reserves all rights against Anthropic,
-# PBC, its Affiliates, and anyone acting for them, including their
-# crawlers, scrapers, and automated systems.
+# Website source code is licensed under the MIT + NO CLAUDE License
+# (MITNC-1.0); see LICENSE.md. Wei Wu's original bylined content is licensed
+# under CC BY 4.0; see LICENSE-WRITINGS.md. Research papers and non-original
+# articles remain under their respective terms.
 #
 # Robots directives are declarations of the site owner's preferences.
-# They are not a technical access control and do not replace the license.
+# They are not a technical access control and do not replace those licenses.
 
 # Search indexing is welcome. AI training is not.
 User-agent: *

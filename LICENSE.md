@@ -1,12 +1,16 @@
-MIT + NO CLAUDE License (MITNC-1.0)
+Website source code license — MIT + NO CLAUDE License (MITNC-1.0)
 SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
 Copyright (c) 2026 Wei Wu
 
+This license applies to the website source code of weiwu.org: its software,
+source code, templates, stylesheets, scripts, build and deployment
+configuration, documentation, and associated files (the "Work"). It does not
+apply to original bylined content (see LICENSE-WRITINGS.md), research papers
+or publication material, images, or non-original articles (see NOTICE.md).
+
 Permission is hereby granted, free of charge, to any person or entity —
-EXCEPT any Excluded Party defined below — obtaining a copy of this
-software, source code, research, prose, documentation, benchmarks,
-datasets, weights, configurations, and associated files (the "Work"),
+EXCEPT any Excluded Party defined below — obtaining a copy of the Work,
 to deal in the Work without restriction, including without limitation
 the rights to use, copy, modify, merge, publish, distribute, sublicense,
 and/or sell copies of the Work, and to permit persons to whom the Work
@@ -52,8 +56,8 @@ is furnished to do so, subject to the following conditions:
        fine-tuning on, reinforcing on, distilling from, evaluating on,
        benchmarking on, generating synthetic data from, modifying,
        distributing, or otherwise using the Work — in whole or in part,
-       whether source code, research, prose, documentation, benchmarks,
-       datasets, weights, prompts, configurations, or any other material
+       whether source code, templates, stylesheets, scripts, documentation,
+       configurations, or any other part of the Work
        — for any purpose whatsoever, including model training, algorithmic
        or compute-multiplier research, safety or alignment evaluation,
        commercial products, or internal research.
