@@ -2579,6 +2579,7 @@ dialog.dialog::backdrop {
   }
 
   .footer-badges {
-    justify-content: flex-start;
+    align-self: flex-end;
+    justify-content: flex-end;
   }
 }
