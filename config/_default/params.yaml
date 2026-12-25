@@ -5,8 +5,6 @@ description: >-
 footer:
   text: "© {year} Wei Wu"
 
-math: true
-
 locale:
   date_format: "Jan 2, 2006"
   month_year_format: "January 2006"

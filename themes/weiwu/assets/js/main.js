@@ -102,6 +102,30 @@
   var searchReturnFocus = null;
   var searchIndex = null;
   var searchLoading = false;
+  var searchBackground = Array.prototype.filter.call(body.children, function (element) {
+    return element !== searchModal && element.tagName !== "SCRIPT";
+  });
+
+  function setSearchBackgroundInert(inert) {
+    searchBackground.forEach(function (element) {
+      element.inert = inert;
+    });
+  }
+
+  function getSearchFocusable() {
+    if (!searchModal) {
+      return [];
+    }
+    return Array.prototype.slice
+      .call(
+        searchModal.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      )
+      .filter(function (element) {
+        return element.getClientRects().length > 0;
+      });
+  }
 
   function openSearch() {
     if (!searchModal) {
@@ -111,6 +135,7 @@
     searchModal.classList.add("is-open");
     searchModal.setAttribute("aria-hidden", "false");
     body.classList.add("no-scroll");
+    setSearchBackgroundInert(true);
     if (searchInput) {
       searchInput.focus();
       searchInput.select();
@@ -126,6 +151,7 @@
     searchModal.classList.remove("is-open");
     searchModal.setAttribute("aria-hidden", "true");
     body.classList.remove("no-scroll");
+    setSearchBackgroundInert(false);
     if (searchReturnFocus && typeof searchReturnFocus.focus === "function") {
       searchReturnFocus.focus();
     }
@@ -250,6 +276,25 @@
   }
 
   document.addEventListener("keydown", function (event) {
+    if (event.key === "Tab" && searchModal && searchModal.classList.contains("is-open")) {
+      var focusable = getSearchFocusable();
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey) {
+        if (document.activeElement === first || !searchModal.contains(document.activeElement)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !searchModal.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
     if (event.key === "Escape") {
       if (searchModal && searchModal.classList.contains("is-open")) {
         closeSearch();

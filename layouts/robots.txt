@@ -8,12 +8,16 @@
 # Robots directives are declarations of the site owner's preferences.
 # They are not a technical access control and do not replace those licenses.
 
+Sitemap: {{ "sitemap.xml" | absURL }}
+
 # Search indexing is welcome. AI training is not.
 User-agent: *
 Allow: /
 Content-Signal: search=yes, ai-train=no, use=reference
-# draft-ietf-aipref-attach content-usage preference
-Content-Usage: train-ai=n
+# The draft Content-Usage directive is not recognized by all robots.txt
+# parsers (including Lighthouse), so keep the preference documented here and
+# expressed machine-readably through Content-Signal and the Disallow groups.
+# Content-Usage: train-ai=n
 
 # Anthropic and Claude: no permission to access, crawl, or copy.
 # Claude-User also covers Claude Code's WebFetch requests.

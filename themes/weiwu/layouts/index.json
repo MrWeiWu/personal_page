@@ -12,13 +12,13 @@
 {{- range $p := $all -}}
   {{- $summary := "" -}}
   {{- with $p.Params.abstract -}}
-    {{- $summary = . -}}
+    {{- $summary = . | markdownify | plainify -}}
   {{- else -}}
     {{- $summary = $p.Summary | plainify -}}
   {{- end -}}
   {{- $typeLabel := index $labels $p.Type | default (i18n "search_type_page") -}}
   {{- $entry := dict
-    "title" $p.Title
+    "title" ($p.Title | markdownify | plainify)
     "lang" $p.Lang
     "permalink" $p.RelPermalink
     "summary" ($summary | plainify | truncate 240)

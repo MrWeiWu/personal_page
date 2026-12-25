@@ -20,6 +20,9 @@ node scripts/sync-publications.mjs
 node scripts/update-metrics.mjs
 hugo server -D
 ```
+
+构建环境需要 Hugo 0.132 或更新版本。
+
 ## 主题结构
 
 - `themes/weiwu/layouts/`：首页、文章、论文、作者、标签和搜索页面的模板
@@ -42,6 +45,7 @@ hugo server -D
 - **关于卡片**：个人简介、研究方向列表、带时间线的教育经历，以及 Scholar 指标（论文数、引用、h-index、i10-index，数据来自 OpenAlex）
 - **论文**：首页显示全部论文，`/publication/` 为完整列表；卡片含标题、摘要、作者和缩略图，按类型和年份筛选；构建前自动同步缺失条目；详情页保留类型、引用数和 DOI，只有实际 PDF 时显示 Download PDF；3 篇论文带有中文标题和摘要
 - **学术元数据**：论文页输出 Highwire Press `citation_*` 元数据，全站输出 Person JSON-LD，论文页输出 ScholarlyArticle JSON-LD，文章页输出 BlogPosting JSON-LD，便于 Google Scholar 和搜索引擎识别
+- **数学排版**：Markdown 中的 `$...$`、`$$...$$`、`\(...\)` 和 `\[...\]` 由内置的 KaTeX 引擎渲染为原生 MathML
 - **内容页面**：Research、News、CV、Contact 四个中英文页面，导航保留 Research 与完整文章/论文列表
 - **文章**：页头、正文卡片、桌面端固定目录、移动端折叠目录、阅读进度条、上一篇/下一篇
 

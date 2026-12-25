@@ -32,7 +32,7 @@
         {{- end -}}
       </div>
     {{- end -}}
-    <h{{ $level }} class="item-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h{{ $level }}>
+    <h{{ $level }} class="item-title"><a href="{{ $page.RelPermalink }}">{{ partial "math-title.html" $page.Title }}</a></h{{ $level }}>
     {{- with $summary -}}
       <div class="item-summary">{{ . | markdownify | plainify }}</div>
     {{- end -}}

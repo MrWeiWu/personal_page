@@ -1,6 +1,6 @@
 {{- $title := site.Title -}}
 {{- if and (not .IsHome) (ne .Title site.Title) -}}
-  {{- $title = printf "%s | %s" .Title site.Title -}}
+  {{- $title = printf "%s | %s" (.Title | markdownify | plainify) site.Title -}}
 {{- end -}}
 
 {{- $description := site.Params.description | default "" -}}
@@ -9,7 +9,7 @@
 {{- end -}}
 {{- if .IsPage -}}
   {{- if .Params.abstract -}}
-    {{- $description = .Params.abstract -}}
+    {{- $description = .Params.abstract | markdownify | plainify -}}
   {{- else if .Summary -}}
     {{- $description = .Summary -}}
   {{- end -}}
@@ -44,6 +44,7 @@
 
 <link rel="preload" href="/fonts/Pagella/texgyrepagella-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Pagella/texgyrepagella-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Pagella/texgyrepagella-italic.woff2" as="font" type="font/woff2" crossorigin>
 
 {{- with resources.Get "media/logo-mark.svg" -}}
   <link rel="icon" href="{{ .RelPermalink }}" type="image/svg+xml">
@@ -56,7 +57,7 @@
 {{- end -}}
 
 {{- with .OutputFormats.Get "rss" -}}
-  <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ $.Title | default site.Title }}">
+  <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ $title }}">
 {{- end -}}
 
 {{- range .AllTranslations -}}
@@ -84,18 +85,3 @@
 
 {{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-
-{{- if or site.Params.math .Params.math -}}
-  <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [["$", "$"], ["\\(", "\\)"]],
-        displayMath: [["$$", "$$"], ["\\[", "\\]"]],
-        processEscapes: false,
-        packages: {"[+]": ["noerrors"]}
-      },
-      loader: { load: ["[tex]/noerrors"] }
-    };
-  </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-{{- end -}}

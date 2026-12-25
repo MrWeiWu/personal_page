@@ -6,7 +6,7 @@
     {{- if eq $variant "section" -}}
       <div class="page-hero-copy">
         <p class="hero-badge">{{ i18n "archive" | default "Archive" }}</p>
-        <h1 class="page-hero-title">{{ $page.Title }}</h1>
+        <h1 class="page-hero-title">{{ partial "math-title.html" $page.Title }}</h1>
         {{- with $page.Content -}}
           <div class="page-hero-intro prose">{{ . }}</div>
         {{- end -}}
@@ -47,7 +47,7 @@
     {{- else if eq $variant "post" -}}
       <div class="page-hero-copy">
         <p class="hero-badge">{{ i18n "essay" | default "Essay" }}</p>
-        <h1 class="page-hero-title">{{ $page.Title }}</h1>
+        <h1 class="page-hero-title">{{ partial "math-title.html" $page.Title }}</h1>
         {{- with $page.Params.subtitle -}}
           <p class="page-hero-subtitle">{{ . }}</p>
         {{- end -}}
@@ -62,7 +62,7 @@
             {{- end -}}
           </div>
         {{- end -}}
-        <h1 class="page-hero-title">{{ $page.Title }}</h1>
+        <h1 class="page-hero-title">{{ partial "math-title.html" $page.Title }}</h1>
         <div class="publication-authors">{{ partial "author-links.html" $page }}</div>
         <div class="page-hero-meta">
           {{- with $page.Params.publication -}}
@@ -79,7 +79,7 @@
         {{- with $page.Params.eyebrow -}}
           <p class="hero-badge">{{ . }}</p>
         {{- end -}}
-        <h1 class="page-hero-title">{{ $page.Title }}</h1>
+        <h1 class="page-hero-title">{{ partial "math-title.html" $page.Title }}</h1>
         {{- with $page.Params.subtitle -}}
           <p class="page-hero-subtitle">{{ . }}</p>
         {{- end -}}

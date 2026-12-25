@@ -1,4 +1,5 @@
 {{- $page := . -}}
+{{- $plainTitle := .Title | markdownify | plainify -}}
 {{- $profile := false -}}
 {{- range where site.Pages "Section" "authors" -}}
   {{- if .Params.superuser -}}
@@ -97,7 +98,7 @@
     {{- end -}}
   {{- end -}}
 
-  <meta name="citation_title" content="{{ .Title }}">
+  <meta name="citation_title" content="{{ $plainTitle }}">
   {{- range $authors -}}
     <meta name="citation_author" content="{{ . }}">
   {{- end -}}
@@ -111,7 +112,7 @@
   <meta name="citation_abstract_html_url" content="{{ .Permalink }}">
   {{- if $isPdf -}}<meta name="citation_pdf_url" content="{{ $pdfUrl }}">{{- end -}}
   {{- with $arxivId -}}<meta name="citation_arxiv_id" content="{{ . }}">{{- end -}}
-  {{- with .Params.abstract -}}<meta name="citation_abstract" content="{{ . | plainify | replaceRE "\\s+" " " }}">{{- end -}}
+  {{- with .Params.abstract -}}<meta name="citation_abstract" content="{{ . | markdownify | plainify | replaceRE "\\s+" " " }}">{{- end -}}
   {{- range $tagList -}}<meta name="citation_keywords" content="{{ . }}">{{- end -}}
 
   {{- $articleAuthors := slice -}}
@@ -122,16 +123,18 @@
       {{- $articleAuthors = $articleAuthors | append (dict "@type" "Person" "name" .) -}}
     {{- end -}}
   {{- end -}}
+  {{- $articleDescription := .Params.abstract | markdownify | plainify -}}
+  {{- if not .Params.abstract -}}{{- $articleDescription = .Summary | plainify -}}{{- end -}}
   {{- $article := dict
     "@context" "https://schema.org"
     "@type" "ScholarlyArticle"
-    "headline" .Title
-    "name" .Title
+    "headline" $plainTitle
+    "name" $plainTitle
     "author" $articleAuthors
     "datePublished" (.Date.Format "2006-01-02")
     "isPartOf" (dict "@type" "Periodical" "name" $journalTitle)
     "url" .Permalink
-    "description" (.Params.abstract | default .Summary | plainify)
+    "description" $articleDescription
     "inLanguage" (.Language.Locale | default .Language.Lang)
   -}}
   {{- with .Params.doi -}}
@@ -150,8 +153,8 @@
   {{- $post := dict
     "@context" "https://schema.org"
     "@type" "BlogPosting"
-    "headline" .Title
-    "name" .Title
+    "headline" $plainTitle
+    "name" $plainTitle
     "author" (dict "@type" "Person" "@id" $personId "name" site.Title)
     "publisher" (dict "@type" "Organization" "name" site.Title "url" site.Home.Permalink)
     "datePublished" (.Date.Format "2006-01-02")

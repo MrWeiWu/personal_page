@@ -37,7 +37,7 @@ Nowacki, Piotr Pianowski, and Piotr Strzelczyk (GUST e-Foundry), based on
 URW Palladio L. It is licensed under the GUST Font License (GFL), an
 instance of the LaTeX Project Public License 1.3c or later.
 
-The OTF files in `themes/weiwu/static/fonts/Pagella/` are unmodified
-upstream files. The matching WOFF2 files are format conversions for this
-website. The license texts and upstream documentation are included in
-that directory.
+The OTF files in `themes/weiwu/static/fonts/Pagella/` are unmodified upstream
+files. The matching WOFF2 files are subsets of those fonts for this website,
+limited to Latin, Greek, and common punctuation and symbols. The license
+texts and upstream documentation are included in that directory.
