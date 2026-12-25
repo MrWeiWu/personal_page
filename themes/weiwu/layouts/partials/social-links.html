@@ -1,0 +1,29 @@
+{{- $page := . -}}
+{{- with $page.Params.social -}}
+  {{- $labels := dict "google-scholar" "Google Scholar" "cv" "CV" "orcid" "ORCID" "github" "GitHub" "linkedin" "LinkedIn" "envelope" "Email" -}}
+  <ul class="social-list">
+    {{- range . -}}
+      {{- $icon := .icon -}}
+      {{- if eq $icon "google-scholar" -}}
+        {{- $icon = "googlescholar" -}}
+      {{- else if eq $icon "cv" -}}
+        {{- $icon = "cv" -}}
+      {{- end -}}
+      {{- $url := .link -}}
+      {{- $external := or (strings.HasPrefix $url "http://") (strings.HasPrefix $url "https://") -}}
+      {{- if not (or $external (strings.HasPrefix $url "mailto:")) -}}
+        {{- $url = $url | relLangURL -}}
+      {{- end -}}
+      {{- $label := .label | default (index $labels .icon) | default .icon -}}
+      <li>
+        <a
+          class="social-link"
+          href="{{ $url }}"
+          aria-label="{{ $label }}"
+          title="{{ $label }}"
+          {{- if $external }} target="_blank" rel="noopener"{{ end -}}
+        >{{ partial "icon.html" $icon }}</a>
+      </li>
+    {{- end -}}
+  </ul>
+{{- end -}}

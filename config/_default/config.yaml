@@ -1,0 +1,88 @@
+baseURL: "https://weiwu.org/"
+title: Wei Wu
+theme: weiwu
+
+defaultContentLanguage: en
+hasCJKLanguage: true
+defaultContentLanguageInSubdir: false
+removePathAccents: true
+
+enableGitInfo: false
+summaryLength: 30
+enableEmoji: true
+enableRobotsTXT: true
+footnotereturnlinkcontents: "<sup>^</sup>"
+ignoreFiles: [\.ipynb$, .ipynb_checkpoints$, \.Rmd$, \.Rmarkdown$, _cache$]
+
+permalinks:
+  tags: "/tag/:slug/"
+disableAliases: true
+
+outputs:
+  home: [HTML, RSS, JSON]
+  section: [HTML, RSS]
+
+imaging:
+  resampleFilter: lanczos
+  anchor: smart
+  jpeg:
+    quality: 75
+  webp:
+    quality: 75
+
+timeout: 600000
+
+module:
+  mounts:
+    # English base content is shared by both language sites. Excluding zh here
+    # prevents the English site from generating Chinese pages under /zh/.
+    # If you add a new top-level content directory, add it to this files list.
+    - source: content
+      target: content
+      files:
+        - "*.md"
+        - "authors/**"
+        - "post/**"
+        - "publication/**"
+    # Chinese content overrides the English base content for the zh site.
+    - source: content/zh
+      target: content
+      sites:
+        matrix:
+          languages: zh
+    # Keep the default component mounts so site-level overrides still work.
+    - source: data
+      target: data
+    - source: layouts
+      target: layouts
+    - source: i18n
+      target: i18n
+    - source: archetypes
+      target: archetypes
+    - source: assets
+      target: assets
+    - source: static
+      target: static
+
+taxonomies:
+  tag: tags
+  author: authors
+
+markup:
+  defaultMarkdownHandler: goldmark
+  goldmark:
+    renderer:
+      unsafe: true
+    parser:
+      attribute:
+        block: true
+        title: true
+  highlight:
+    codeFences: true
+    noHl: false
+    lineNumbersInTable: false
+    noClasses: false
+    guessSyntax: true
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3

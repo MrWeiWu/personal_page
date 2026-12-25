@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default site.Language.Lang }}" data-theme="light">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body class="kind-{{ .Kind }} type-{{ .Type }}" data-search-index="{{ "index.json" | relLangURL }}">
+    <a class="skip-link" href="#main">{{ i18n "skip_to_content" | default "Skip to content" }}</a>
+    {{ partial "header.html" . }}
+    <main id="main" class="page-main">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+    {{ partial "search-modal.html" . }}
+    {{ partial "cite-modal.html" . }}
+    <button
+      class="back-to-top"
+      id="back-to-top"
+      type="button"
+      aria-label="{{ i18n "back_to_top" | default "Back to top" }}"
+      title="{{ i18n "back_to_top" | default "Back to top" }}"
+    >{{ partial "icon.html" "arrow-up" }}</button>
+    {{ partial "scripts.html" . }}
+  </body>
+</html>

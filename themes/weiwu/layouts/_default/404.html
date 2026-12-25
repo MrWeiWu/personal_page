@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="page-hero page-hero--not-found">
+  <div class="container page-hero-inner">
+    <p class="not-found-code" aria-hidden="true">404</p>
+    <h1 class="page-hero-title">{{ i18n "page_not_found" | default "Page not found" }}</h1>
+    <p class="page-hero-subtitle">{{ i18n "page_not_found_message" | default "The link may have escaped the trap. We're checking the vacuum chamber." }}</p>
+    <div class="page-hero-actions">
+      <a class="btn" href="{{ site.Home.RelPermalink }}">{{ i18n "return_home" | default "Return home" }}</a>
+      <a class="btn" href="{{ site.Home.RelPermalink }}#publication">{{ i18n "browse_publications" | default "Browse publications" }}</a>
+    </div>
+  </div>
+</div>
+<div class="page-sheet-wrap">
+  <div class="container not-found-sheet-wrap">
+    <div class="not-found-sheet">
+      <p class="eyebrow">{{ i18n "not_found_log" | default "Experiment log" }}</p>
+      <h2>{{ i18n "not_found_log_title" | default "The page has left the trap" }}</h2>
+      <p>{{ i18n "not_found_body" | default "The URL is in a superposition of 'moved' and 'deleted'. We have not observed it, and the error bars are disappointingly small." }}</p>
+      <p>{{ i18n "not_found_body_2" | default "Unlike the page, you can still find your way back. No degree required." }}</p>
+    </div>
+  </div>
+</div>
+{{ end }}

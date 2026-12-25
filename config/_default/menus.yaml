@@ -1,0 +1,16 @@
+main:
+  - name: Home
+    url: "#about"
+    weight: 10
+  - name: Research
+    url: "/research/"
+    weight: 20
+  - name: Publications
+    url: "/publication/"
+    weight: 30
+  - name: Writing
+    url: "/post/"
+    weight: 40
+  - name: Quatm
+    url: "https://quatm.com"
+    weight: 50

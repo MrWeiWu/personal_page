@@ -1,0 +1,10 @@
+{{ define "main" }}
+  {{- range .Params.sections -}}
+    {{- $block := . -}}
+    {{- if eq $block.block "about.biography" -}}
+      {{ partial "home/about.html" (dict "page" $ "block" $block) }}
+    {{- else if eq $block.block "collection" -}}
+      {{ partial "home/collection.html" (dict "page" $ "block" $block) }}
+    {{- end -}}
+  {{- end -}}
+{{ end }}

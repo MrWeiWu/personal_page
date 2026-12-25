@@ -1,0 +1,21 @@
+{{- $translations := dict -}}
+{{- range .AllTranslations -}}
+  {{- $translations = merge $translations (dict .Lang .RelPermalink) -}}
+{{- end -}}
+<details class="dropdown lang-menu">
+  <summary class="icon-button" aria-label="{{ i18n "languages" | default "Languages" }}" title="{{ i18n "languages" | default "Languages" }}">
+    {{ partial "icon.html" "globe" }}
+  </summary>
+  <div class="dropdown-menu">
+    {{- range site.Home.AllTranslations -}}
+      {{- $lang := .Language.Lang -}}
+      {{- $link := index $translations $lang | default .RelPermalink -}}
+      <a
+        href="{{ $link }}"
+        lang="{{ $lang }}"
+        hreflang="{{ $lang }}"
+        {{- if eq $lang site.Language.Lang }} class="is-active" aria-current="true"{{ end -}}
+      >{{ .Language.Label | default $lang }}</a>
+    {{- end -}}
+  </div>
+</details>

@@ -1,0 +1,101 @@
+{{- $title := site.Title -}}
+{{- if and (not .IsHome) (ne .Title site.Title) -}}
+  {{- $title = printf "%s | %s" .Title site.Title -}}
+{{- end -}}
+
+{{- $description := site.Params.description | default "" -}}
+{{- with .Params.description -}}
+  {{- $description = . -}}
+{{- end -}}
+{{- if .IsPage -}}
+  {{- if .Params.abstract -}}
+    {{- $description = .Params.abstract -}}
+  {{- else if .Summary -}}
+    {{- $description = .Summary -}}
+  {{- end -}}
+{{- end -}}
+{{- $description = $description | plainify | truncate 200 -}}
+
+{{- $image := "" -}}
+{{- if .IsPage -}}
+  {{- with .Resources.GetMatch "featured.*" -}}
+    {{- $image = .Permalink -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $image -}}
+  {{- with resources.Get "media/icon.png" -}}
+    {{- $image = .Permalink -}}
+  {{- end -}}
+{{- end -}}
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+
+<script>
+  (function () {
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.themeMode = "auto";
+    document.documentElement.dataset.theme = prefersDark ? "dark" : "light";
+  })();
+</script>
+
+<link rel="preload" href="/fonts/Pagella/texgyrepagella-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Pagella/texgyrepagella-bold.woff2" as="font" type="font/woff2" crossorigin>
+
+{{- with resources.Get "media/logo-mark.svg" -}}
+  <link rel="icon" href="{{ .RelPermalink }}" type="image/svg+xml">
+{{- end -}}
+{{- with resources.Get "media/icon.png" -}}
+  {{- $favicon := .Fill "32x32" -}}
+  {{- $appleIcon := .Fill "180x180" -}}
+  <link rel="icon" href="{{ $favicon.RelPermalink }}" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ $appleIcon.RelPermalink }}">
+{{- end -}}
+
+{{- with .OutputFormats.Get "rss" -}}
+  <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ $.Title | default site.Title }}">
+{{- end -}}
+
+{{- range .AllTranslations -}}
+  <link rel="alternate" hreflang="{{ .Language.Locale | default .Language.Lang }}" href="{{ .Permalink }}">
+{{- end -}}
+
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="{{ site.Language.Locale | default site.Language.Lang }}">
+{{- with $image -}}
+  <meta property="og:image" content="{{ . }}">
+{{- end -}}
+
+<meta name="twitter:card" content="{{ if $image }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+{{- with $image -}}
+  <meta name="twitter:image" content="{{ . }}">
+{{- end -}}
+
+{{- partial "academic-meta.html" . -}}
+
+{{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+{{- if or site.Params.math .Params.math -}}
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+        processEscapes: false,
+        packages: {"[+]": ["noerrors"]}
+      },
+      loader: { load: ["[tex]/noerrors"] }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+{{- end -}}

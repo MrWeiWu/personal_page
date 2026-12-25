@@ -1,0 +1,8 @@
+{{- $terms := .GetTerms "authors" -}}
+{{- range $terms -}}
+  {{- if .File -}}
+    <div class="author-card">
+      {{ partial "author-card.html" . }}
+    </div>
+  {{- end -}}
+{{- end -}}

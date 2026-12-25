@@ -1,0 +1,12 @@
+{{- $page := . -}}
+{{- $pdfUrl := $page.Params.url_pdf -}}
+{{- $isPdf := and $pdfUrl (or (strings.Contains $pdfUrl ".pdf") (strings.Contains $pdfUrl "/pdf/") (strings.Contains $pdfUrl "arxiv.org/pdf")) -}}
+{{- if and $pdfUrl $isPdf -}}
+  <a class="btn btn-sm" href="{{ $pdfUrl }}" target="_blank" rel="noopener">
+    {{ partial "icon.html" "file-pdf" }}
+    {{ i18n "btn_pdf" | default "PDF" }}
+  </a>
+{{- end -}}
+{{- with $page.Params.doi -}}
+  <a class="btn btn-sm" href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ i18n "btn_doi" | default "DOI" }}</a>
+{{- end -}}

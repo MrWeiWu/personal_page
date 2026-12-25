@@ -1,0 +1,12 @@
+description: >-
+  Wei Wu's personal academic site: AMO physics, ion trapping, ultracold atoms,
+  publications, and writing.
+
+footer:
+  text: "© {year} Wei Wu"
+
+math: true
+
+locale:
+  date_format: "Jan 2, 2006"
+  month_year_format: "January 2006"

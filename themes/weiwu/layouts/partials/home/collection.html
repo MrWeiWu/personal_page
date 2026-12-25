@@ -1,0 +1,35 @@
+{{- $block := .block -}}
+{{- $folders := slice -}}
+{{- with $block.content.filters -}}
+  {{- with .folders -}}
+    {{- $folders = . -}}
+  {{- end -}}
+{{- end -}}
+{{- $pages := site.RegularPages -}}
+{{- if $folders -}}
+  {{- $pages = where $pages "Section" "in" $folders -}}
+{{- end -}}
+{{- $pages = $pages.ByDate.Reverse -}}
+{{- $count := 5 -}}
+{{- if isset $block.content "count" -}}
+  {{- if eq $block.content.count 0 -}}
+    {{- $count = len $pages -}}
+  {{- else -}}
+    {{- $count = $block.content.count -}}
+  {{- end -}}
+{{- end -}}
+{{- $items := first $count $pages -}}
+<section class="home-section" id="{{ $block.id }}">
+  <div class="container collection-grid">
+    <div class="section-heading">
+      <h2 class="section-title">{{ $block.content.title }}</h2>
+    </div>
+    <div class="collection-content">
+      <div class="item-list">
+        {{- range $items -}}
+          {{ partial "collection-item.html" (dict "page" . "level" 3 "showActions" false "showBadges" false) }}
+        {{- end -}}
+      </div>
+    </div>
+  </div>
+</section>

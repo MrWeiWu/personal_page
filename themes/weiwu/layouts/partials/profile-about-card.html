@@ -1,0 +1,10 @@
+{{- $page := . -}}
+<div class="about-card">
+  <div class="about-main">
+    <h2 class="eyebrow">{{ i18n "about" | default "About" }}</h2>
+    <div class="prose">{{ $page.Content }}</div>
+  </div>
+  <aside class="about-side">
+    {{ partial "profile-details.html" $page }}
+  </aside>
+</div>

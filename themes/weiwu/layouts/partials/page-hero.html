@@ -1,0 +1,89 @@
+{{- $page := .page -}}
+{{- $variant := .variant | default "section" -}}
+<div class="page-hero page-hero--{{ $variant }}">
+  <div class="container page-hero-inner">
+    {{ partial "breadcrumb.html" $page }}
+    {{- if eq $variant "section" -}}
+      <div class="page-hero-copy">
+        <p class="hero-badge">{{ i18n "archive" | default "Archive" }}</p>
+        <h1 class="page-hero-title">{{ $page.Title }}</h1>
+        {{- with $page.Content -}}
+          <div class="page-hero-intro prose">{{ . }}</div>
+        {{- end -}}
+        {{- if eq $page.Section "publication" -}}
+          {{- with hugo.Data.metrics -}}
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong>{{ .works_count }}</strong>
+                <span>{{ i18n "publications" | default "Publications" }}</span>
+              </div>
+              <div class="hero-stat">
+                <strong>{{ .cited_by_count }}</strong>
+                <span>{{ i18n "citations" | default "Citations" }}</span>
+              </div>
+              <div class="hero-stat">
+                <strong>{{ .h_index }}</strong>
+                <span>{{ i18n "h_index" | default "h-index" }}</span>
+              </div>
+              <div class="hero-stat">
+                <strong>{{ .i10_index }}</strong>
+                <span>{{ i18n "i10_index" | default "i10-index" }}</span>
+              </div>
+            </div>
+            <p class="hero-scholar">
+              <span>{{ i18n "data_source_label" | default "Data source:" }}</span>
+              <a href="{{ .openalex_author | default "https://openalex.org" }}" target="_blank" rel="noopener">{{ i18n "openalex" | default "OpenAlex" }}</a>
+            </p>
+          {{- end -}}
+        {{- else -}}
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>{{ len $page.Pages }}</strong>
+              <span>{{ i18n "essays" | default "Essays" }}</span>
+            </div>
+          </div>
+        {{- end -}}
+      </div>
+    {{- else if eq $variant "post" -}}
+      <div class="page-hero-copy">
+        <p class="hero-badge">{{ i18n "essay" | default "Essay" }}</p>
+        <h1 class="page-hero-title">{{ $page.Title }}</h1>
+        {{- with $page.Params.subtitle -}}
+          <p class="page-hero-subtitle">{{ . }}</p>
+        {{- end -}}
+        {{ partial "post-meta.html" (dict "page" $page "class" "article-meta page-hero-meta") }}
+      </div>
+    {{- else if eq $variant "publication" -}}
+      <div class="page-hero-copy">
+        {{- with $page.Params.publication_types -}}
+          <div class="page-hero-badges">
+            {{- range . -}}
+              <p class="hero-badge">{{ partial "pub-type.html" . }}</p>
+            {{- end -}}
+          </div>
+        {{- end -}}
+        <h1 class="page-hero-title">{{ $page.Title }}</h1>
+        <div class="publication-authors">{{ partial "author-links.html" $page }}</div>
+        <div class="page-hero-meta">
+          {{- with $page.Params.publication -}}
+            <span>{{ . | markdownify }}</span>
+          {{- end -}}
+          {{- with $page.Date -}}
+            {{- if $page.Params.publication -}}<span class="sep"></span>{{- end -}}
+            <time datetime="{{ .Format "2006-01-02" }}">{{ partial "date.html" (dict "date" . "format" "month") }}</time>
+          {{- end -}}
+        </div>
+      </div>
+    {{- else if eq $variant "page" -}}
+      <div class="page-hero-copy">
+        {{- with $page.Params.eyebrow -}}
+          <p class="hero-badge">{{ . }}</p>
+        {{- end -}}
+        <h1 class="page-hero-title">{{ $page.Title }}</h1>
+        {{- with $page.Params.subtitle -}}
+          <p class="page-hero-subtitle">{{ . }}</p>
+        {{- end -}}
+      </div>
+    {{- end -}}
+  </div>
+</div>

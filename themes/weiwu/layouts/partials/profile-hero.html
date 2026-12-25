@@ -1,0 +1,46 @@
+{{- $page := . -}}
+<div class="hero">
+  <div class="container hero-inner">
+    <div class="hero-avatar-wrap">
+      {{- with $page.Resources.GetMatch "avatar.*" -}}
+        {{- $img := .Fill "240x240 Center" -}}
+        {{- $img = $img.Process "webp" -}}
+        <img
+          class="hero-avatar"
+          src="{{ $img.RelPermalink }}"
+          width="{{ $img.Width }}"
+          height="{{ $img.Height }}"
+          alt="{{ $page.Title }}"
+          decoding="async"
+        >
+      {{- end -}}
+    </div>
+
+    <div class="hero-content">
+      {{- with $page.Params.badge -}}
+        <p class="hero-badge">{{ . }}</p>
+      {{- end -}}
+      <h1 class="hero-name">{{ $page.Title }}</h1>
+      {{- with $page.Params.role -}}
+        <div class="hero-role">{{ . | markdownify }}</div>
+      {{- end -}}
+      {{- with $page.Params.organizations -}}
+        <div class="hero-orgs">
+          {{- range . -}}
+            {{- $url := .url -}}
+            {{- $external := or (strings.HasPrefix $url "http://") (strings.HasPrefix $url "https://") -}}
+            <span class="hero-org">
+              <a href="{{ $url }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>
+            </span>
+          {{- end -}}
+        </div>
+      {{- end -}}
+      {{- with $page.Params.tagline -}}
+        <p class="hero-tagline">{{ . }}</p>
+      {{- end -}}
+
+      {{ partial "social-links.html" $page }}
+
+    </div>
+  </div>
+</div>

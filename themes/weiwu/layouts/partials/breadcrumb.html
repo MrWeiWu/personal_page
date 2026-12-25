@@ -1,0 +1,17 @@
+{{- $page := . -}}
+<nav class="page-hero-breadcrumb" aria-label="{{ i18n "breadcrumb" | default "Breadcrumb" }}">
+  <a href="{{ site.Home.RelPermalink }}">{{ i18n "home" | default "Home" }}</a>
+  {{- if eq $page.Kind "section" -}}
+    <span class="sep" aria-hidden="true">/</span>
+    <span aria-current="page">{{ $page.Title }}</span>
+  {{- else -}}
+    {{- $section := $page.CurrentSection -}}
+    {{- if and $section $section.Title -}}
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="{{ $section.RelPermalink }}">{{ $section.Title }}</a>
+    {{- else -}}
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">{{ $page.Title }}</span>
+    {{- end -}}
+  {{- end -}}
+</nav>

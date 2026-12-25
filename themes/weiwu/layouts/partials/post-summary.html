@@ -1,0 +1,9 @@
+{{- $page := .page -}}
+{{- $level := .level | default 2 -}}
+<article class="item">
+  <h{{ $level }} class="item-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h{{ $level }}>
+  {{- with $page.Summary -}}
+    <div class="item-summary">{{ . }}</div>
+  {{- end -}}
+  {{ partial "post-meta.html" (dict "page" $page "class" "item-meta") }}
+</article>

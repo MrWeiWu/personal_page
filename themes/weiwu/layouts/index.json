@@ -1,0 +1,33 @@
+{{- $pages := site.RegularPages -}}
+{{- $authors := where site.Pages "Section" "authors" -}}
+{{- $authors = where $authors "Params.superuser" "==" true -}}
+{{- $all := union $pages $authors -}}
+{{- $labels := dict
+  "post" (i18n "search_type_post")
+  "publication" (i18n "search_type_publication")
+  "authors" (i18n "search_type_authors")
+  "page" (i18n "search_type_page")
+-}}
+{{- $entries := slice -}}
+{{- range $p := $all -}}
+  {{- $summary := "" -}}
+  {{- with $p.Params.abstract -}}
+    {{- $summary = . -}}
+  {{- else -}}
+    {{- $summary = $p.Summary | plainify -}}
+  {{- end -}}
+  {{- $typeLabel := index $labels $p.Type | default (i18n "search_type_page") -}}
+  {{- $entry := dict
+    "title" $p.Title
+    "lang" $p.Lang
+    "permalink" $p.RelPermalink
+    "summary" ($summary | plainify | truncate 240)
+    "content" ($p.Plain | plainify | truncate 2000)
+    "type" $p.Type
+    "typeLabel" $typeLabel
+    "authors" (delimit ($p.Params.authors | default slice) ", ")
+    "tags" (delimit ($p.Params.tags | default slice) ", ")
+  -}}
+  {{- $entries = $entries | append $entry -}}
+{{- end -}}
+{{- $entries | jsonify -}}

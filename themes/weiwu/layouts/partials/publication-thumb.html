@@ -1,0 +1,18 @@
+{{- $page := . -}}
+{{- $image := $page.Resources.GetMatch "thumbnail.*" -}}
+{{- if not $image -}}
+  {{- $image = $page.Resources.GetMatch "featured.*" -}}
+{{- end -}}
+{{- with $image -}}
+  {{- $img := . -}}
+  {{- if gt .Width 300 -}}
+    {{- $img = .Resize "300x" -}}
+  {{- end -}}
+  {{- $img = $img.Process "webp" -}}
+  {{- $alt := $page.Params.image.alt_text | default $page.Title -}}
+  <div class="pub-thumb">
+    <a href="{{ $page.RelPermalink }}">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}" loading="lazy">
+    </a>
+  </div>
+{{- end -}}

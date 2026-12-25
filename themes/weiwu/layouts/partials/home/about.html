@@ -1,0 +1,14 @@
+{{- $page := .page -}}
+{{- $block := .block -}}
+{{- $username := $block.content.username -}}
+{{- $person := site.GetPage (printf "/authors/%s" $username) -}}
+{{- if $person -}}
+  <section class="home-section about-hero-section" id="{{ $block.id | default "about" }}">
+    {{ partial "profile-hero.html" $person }}
+    <div class="container about-card-wrap">
+      {{ partial "profile-about-card.html" $person }}
+    </div>
+  </section>
+{{- else -}}
+  {{- warnf "About block could not find author page %q" $username -}}
+{{- end -}}

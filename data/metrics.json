@@ -1,0 +1,61 @@
+{
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org",
+  "orcid": "0000-0002-7762-8221",
+  "openalex_author": "https://openalex.org/A5101783093",
+  "works_count": 8,
+  "cited_by_count": 65,
+  "h_index": 4,
+  "i10_index": 3,
+  "updated": "2026-12-21",
+  "works": [
+    {
+      "doi": "10.48550/arxiv.2507.12936",
+      "title": "Magnetic Feshbach resonances in Ba$^{+}$ + Li collisions due to strong spin-orbit coupling",
+      "cited_by_count": 4,
+      "openalex_id": "https://openalex.org/W4415310048"
+    },
+    {
+      "doi": "10.3788/aos201939.0712008",
+      "title": "Measurement of High-Order Coherence of Light Field Based on Intensified Charge-Coupled Device",
+      "cited_by_count": 0,
+      "openalex_id": "https://openalex.org/W2972840216"
+    },
+    {
+      "doi": "10.3788/aos202141.0127001",
+      "title": "High-Finesse Micro-Optical Fabry-Perot Cavity and Its Applications in Strongly Coupled Cavity Quantum Electrodynamics",
+      "cited_by_count": 4,
+      "openalex_id": "https://openalex.org/W3159486861"
+    },
+    {
+      "doi": "10.7567/1347-4065/ab08cd",
+      "title": "Precision measurement of cesium 6S–7S two-photon spectra with single trapped atoms",
+      "cited_by_count": 3,
+      "openalex_id": "https://openalex.org/W2916516679"
+    },
+    {
+      "doi": "10.1103/physrevlett.123.253602",
+      "title": "Triply Magic Conditions for Microwave Transition of Optically Trapped Alkali-Metal Atoms",
+      "cited_by_count": 17,
+      "openalex_id": "https://openalex.org/W2946380082"
+    },
+    {
+      "doi": "10.1103/73fz-pvfw",
+      "title": "Quantum Statistics on Atom-Ion Feshbach Resonances",
+      "cited_by_count": 3,
+      "openalex_id": "https://openalex.org/W7166108647"
+    },
+    {
+      "doi": "10.1103/physrevx.15.011051",
+      "title": "Exploring Atom-Ion Feshbach Resonances below the s-Wave Limit",
+      "cited_by_count": 21,
+      "openalex_id": "https://openalex.org/W4408226441"
+    },
+    {
+      "doi": "10.1063/5.0001637",
+      "title": "High-numerical-aperture and long-working-distance objective for single-atom experiments",
+      "cited_by_count": 13,
+      "openalex_id": "https://openalex.org/W2987130173"
+    }
+  ]
+}

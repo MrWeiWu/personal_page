@@ -1,0 +1,18 @@
+{{- $prev := .PrevInSection -}}
+{{- $next := .NextInSection -}}
+{{- if or $prev $next -}}
+  <nav class="post-nav" aria-label="{{ i18n "post_navigation" | default "Post navigation" }}">
+    {{- with $prev -}}
+      <a class="post-nav-item post-nav-prev" href="{{ .RelPermalink }}">
+        <span class="post-nav-label">{{ i18n "previous" | default "Previous" }}</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+    {{- end -}}
+    {{- with $next -}}
+      <a class="post-nav-item post-nav-next" href="{{ .RelPermalink }}">
+        <span class="post-nav-label">{{ i18n "next" | default "Next" }}</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+    {{- end -}}
+  </nav>
+{{- end -}}

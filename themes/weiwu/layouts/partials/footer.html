@@ -1,0 +1,40 @@
+{{- $profile := false -}}
+{{- range where site.Pages "Section" "authors" -}}
+  {{- if .Params.superuser -}}
+    {{- $profile = . -}}
+  {{- end -}}
+{{- end -}}
+{{- $footer := site.Params.footer.text | default (printf "© %d %s" now.Year site.Title) -}}
+<footer class="site-footer">
+  <div class="container footer-main">
+    <nav class="footer-nav" aria-label="{{ i18n "footer_explore" | default "Explore" }}">
+      <p class="footer-heading">{{ i18n "footer_explore" | default "Explore" }}</p>
+      <ul>
+        {{- range site.Menus.main -}}
+          {{- $url := .URL -}}
+          {{- $external := strings.HasPrefix $url "http" -}}
+          {{- if strings.HasPrefix $url "#" -}}
+            {{- $url = printf "%s%s" site.Home.RelPermalink $url -}}
+          {{- else if not $external -}}
+            {{- $url = $url | relLangURL -}}
+          {{- end -}}
+          <li>
+            <a href="{{ $url }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+          </li>
+        {{- end -}}
+      </ul>
+    </nav>
+    <div class="footer-connect">
+      <p class="footer-heading">{{ i18n "footer_connect" | default "Connect" }}</p>
+      {{- with $profile -}}
+        {{ partial "social-links.html" . }}
+      {{- end -}}
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>{{ replace $footer "{year}" (string now.Year) | safeHTML }}</p>
+    <a class="footer-badge" href="https://github.com/delip/declauded" target="_blank" rel="noopener" aria-label="declauded">
+      <img src="/badges/declauded/declauded-icon.svg" alt="declauded" width="28" height="28" loading="lazy">
+    </a>
+  </div>
+</footer>

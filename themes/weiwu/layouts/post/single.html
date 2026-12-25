@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{- $toc := .TableOfContents -}}
+{{- $tocMobile := replaceRE " id=\"TableOfContents\"" "" $toc -}}
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+{{ partial "page-hero.html" (dict "page" . "variant" "post") }}
+<div class="page-sheet-wrap">
+  <div class="container">
+    <div class="article-layout{{ if $toc }} has-toc{{ end }}">
+      <article class="article post-article article-card">
+        {{- with $toc -}}
+          <details class="toc-mobile">
+            <summary>{{ i18n "toc" | default "On this page" }}</summary>
+            {{ $tocMobile | safeHTML }}
+          </details>
+        {{- end -}}
+        <div class="article-content prose">{{ .Content }}</div>
+        {{- with .GetTerms "tags" -}}
+          <ul class="tag-list">
+            {{- range . -}}
+              <li><a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+            {{- end -}}
+          </ul>
+        {{- end -}}
+        {{ partial "author-cards.html" . }}
+        {{ partial "post-nav.html" . }}
+      </article>
+      {{- with $toc -}}
+        <aside class="article-toc" aria-label="{{ i18n "toc" | default "On this page" }}">
+          <div class="toc-inner">
+            <p class="toc-title">{{ i18n "toc" | default "On this page" }}</p>
+            {{ . }}
+          </div>
+        </aside>
+      {{- end -}}
+    </div>
+  </div>
+</div>
+{{ end }}

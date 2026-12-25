@@ -1,0 +1,221 @@
+- id: skip_to_content
+  translation: Skip to content
+
+- id: search
+  translation: Search
+
+- id: search_placeholder
+  translation: Search...
+
+- id: search_no_results
+  translation: No results found.
+
+- id: search_results
+  translation: Results
+
+- id: close
+  translation: Close
+
+- id: menu
+  translation: Menu
+
+- id: languages
+  translation: Languages
+
+- id: interests
+  translation: Research Interests
+
+- id: education
+  translation: Education
+
+- id: latest
+  translation: Latest
+
+- id: abstract
+  translation: Abstract
+
+- id: publication_type
+  translation: Type
+
+- id: publication
+  translation: Publication
+
+- id: authors
+  translation: Authors
+
+- id: tags
+  translation: Tags
+
+- id: tag
+  translation: Tag
+
+- id: minute_read
+  translation: min read
+
+- id: btn_pdf
+  translation: PDF
+
+- id: btn_doi
+  translation: DOI
+
+- id: home
+  translation: Home
+
+- id: citation
+  translation: Citation
+
+- id: copy
+  translation: Copy
+
+- id: copied
+  translation: Copied
+
+- id: publications
+  translation: Publications
+
+- id: writing
+  translation: Writing
+
+- id: page_not_found
+  translation: Page not found
+
+- id: page_not_found_message
+  translation: This page isn't here. It may have moved or been deleted.
+
+- id: pub_type_preprint
+  translation: Preprint
+
+- id: pub_type_article_journal
+  translation: Journal article
+
+- id: pub_type_review
+  translation: Review
+
+- id: pub_type_book
+  translation: Book
+
+- id: pub_type_conference_paper
+  translation: Conference paper
+
+- id: pub_type_thesis
+  translation: Thesis
+
+- id: pub_type_report
+  translation: Report
+
+- id: search_type_post
+  translation: Writing
+
+- id: search_type_publication
+  translation: Publication
+
+- id: search_type_authors
+  translation: Author
+
+- id: search_type_page
+  translation: Page
+
+- id: about
+  translation: About
+
+- id: since
+  translation: Since
+
+- id: filter_type
+  translation: Type
+
+- id: filter_year
+  translation: Year
+
+- id: all
+  translation: All
+
+- id: filter_empty
+  translation: No publications match these filters.
+
+- id: toc
+  translation: On this page
+
+- id: post_navigation
+  translation: Post navigation
+
+- id: previous
+  translation: Previous
+
+- id: next
+  translation: Next
+
+- id: back_to_top
+  translation: Back to top
+
+- id: email
+  translation: Email
+
+- id: citations
+  translation: Citations
+
+- id: h_index
+  translation: h-index
+
+- id: i10_index
+  translation: i10-index
+
+- id: google_scholar
+  translation: Google Scholar
+
+- id: openalex
+  translation: OpenAlex
+
+- id: updated
+  translation: Updated
+
+- id: scholar
+  translation: Scholar
+
+- id: data_source_label
+  translation: "Data source:"
+
+- id: archive
+  translation: Archive
+
+- id: essays
+  translation: Essays
+
+- id: essay
+  translation: Essay
+
+- id: breadcrumb
+  translation: Breadcrumb
+
+- id: details
+  translation: Details
+
+- id: download_pdf
+  translation: Download PDF
+
+- id: date
+  translation: Date
+
+- id: not_found_log
+  translation: "404"
+
+- id: not_found_log_title
+  translation: Nothing in this trap
+
+- id: not_found_body
+  translation: The page you are looking for may have moved or been deleted. The homepage is still here.
+
+- id: not_found_body_2
+  translation: You can also browse the publications.
+
+- id: return_home
+  translation: Return home
+
+- id: browse_publications
+  translation: Browse publications
+
+- id: footer_explore
+  translation: Explore
+
+- id: footer_connect
+  translation: Connect

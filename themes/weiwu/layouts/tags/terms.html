@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="page-container">
+  <header class="page-header">
+    <h1 class="page-title">{{ i18n "tags" | default "Tags" }}</h1>
+  </header>
+  <ul class="taxonomy-list">
+    {{- range .Pages.ByTitle -}}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        <span class="taxonomy-count">{{ len .Pages }}</span>
+      </li>
+    {{- end -}}
+  </ul>
+</div>
+{{ end }}

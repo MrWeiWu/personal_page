@@ -1,0 +1,12 @@
+{{- $page := .page -}}
+{{- $class := .class | default "item-meta" -}}
+<div class="{{ $class }}">
+  {{- $terms := $page.GetTerms "authors" -}}
+  {{- if $terms -}}
+    <span>{{ partial "author-links.html" $page }}</span>
+    <span class="sep"></span>
+  {{- end -}}
+  <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "date" $page.Date "format" "full") }}</time>
+  <span class="sep"></span>
+  <span>{{ $page.ReadingTime }} {{ i18n "minute_read" }}</span>
+</div>

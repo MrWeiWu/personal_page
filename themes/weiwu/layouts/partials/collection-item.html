@@ -1,0 +1,9 @@
+{{- $page := .page -}}
+{{- $level := .level | default 2 -}}
+{{- $showActions := ne .showActions false -}}
+{{- $showBadges := ne .showBadges false -}}
+{{- if eq $page.Section "publication" -}}
+  {{- partial "publication-summary.html" (dict "page" $page "level" $level "showActions" $showActions "showBadges" $showBadges) -}}
+{{- else -}}
+  {{- partial "post-summary.html" (dict "page" $page "level" $level) -}}
+{{- end -}}

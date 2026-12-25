@@ -1,0 +1,18 @@
+<dialog class="dialog" id="citation-dialog" aria-labelledby="citation-title">
+  <div class="dialog-header">
+    <h2 id="citation-title">{{ i18n "citation" | default "Citation" }}</h2>
+    <button class="icon-button" type="button" data-citation-close aria-label="{{ i18n "close" | default "Close" }}">
+      {{ partial "icon.html" "close" }}
+    </button>
+  </div>
+  <pre id="citation-content"></pre>
+  <div class="dialog-actions">
+    <button
+      class="btn btn-sm"
+      type="button"
+      id="citation-copy"
+      data-copy-label="{{ i18n "copy" | default "Copy" }}"
+      data-copied-label="{{ i18n "copied" | default "Copied" }}"
+    >{{ i18n "copy" | default "Copy" }}</button>
+  </div>
+</dialog>

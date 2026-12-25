@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="page-container">
+  <header class="page-header">
+    <h1 class="page-title">{{ i18n "authors" | default "Authors" }}</h1>
+  </header>
+  <ul class="taxonomy-list">
+    {{- range .Pages.ByTitle -}}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+    {{- end -}}
+  </ul>
+</div>
+{{ end }}

@@ -1,0 +1,34 @@
+en:
+  locale: en-us
+  label: English
+  weight: 1
+
+zh:
+  locale: zh-Hans
+  label: 中文
+  weight: 2
+  title: 毋伟
+  params:
+    description: 毋伟个人学术主页：弗莱堡大学AMO物理博士生，研究方向为离子-原子混合体系、超冷量子气体与光阱技术。
+    footer:
+      text: "© {year} 毋伟"
+    locale:
+      date_format: "2006年1月2日"
+      month_year_format: "2006年1月"
+  menu:
+    main:
+      - name: 首页
+        url: "#about"
+        weight: 10
+      - name: 研究
+        url: "/zh/research/"
+        weight: 20
+      - name: 论文
+        url: "/zh/publication/"
+        weight: 30
+      - name: 文章
+        url: "/zh/post/"
+        weight: 40
+      - name: Quatm
+        url: "https://quatm.com"
+        weight: 50

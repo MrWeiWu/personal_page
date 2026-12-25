@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{- $pages := .Pages.ByDate.Reverse -}}
+{{- $years := slice -}}
+{{- $types := slice -}}
+{{- range $pages -}}
+  {{- $years = $years | append (.Date.Format "2006") -}}
+  {{- with .Params.publication_types -}}
+    {{- range . -}}
+      {{- $types = $types | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $years = $years | uniq -}}
+{{- $types = sort ($types | uniq) -}}
+{{ partial "page-hero.html" (dict "page" . "variant" "section") }}
+<div class="page-sheet-wrap">
+  <div class="container page-list-container">
+    {{- if $pages -}}
+      <div class="pub-filters" data-pub-filters>
+        {{- with $types -}}
+          <div class="filter-group">
+            <span class="filter-label">{{ i18n "filter_type" | default "Type" }}</span>
+            <div class="filter-chips">
+              <button class="filter-chip is-active" type="button" data-filter-type="all" aria-pressed="true">{{ i18n "all" | default "All" }}</button>
+              {{- range . -}}
+                <button class="filter-chip" type="button" data-filter-type="{{ . }}" aria-pressed="false">{{ partial "pub-type.html" . }}</button>
+              {{- end -}}
+            </div>
+          </div>
+        {{- end -}}
+        {{- with $years -}}
+          <div class="filter-group">
+            <span class="filter-label">{{ i18n "filter_year" | default "Year" }}</span>
+            <div class="filter-chips">
+              <button class="filter-chip is-active" type="button" data-filter-year="all" aria-pressed="true">{{ i18n "all" | default "All" }}</button>
+              {{- range . -}}
+                <button class="filter-chip" type="button" data-filter-year="{{ . }}" aria-pressed="false">{{ . }}</button>
+              {{- end -}}
+            </div>
+          </div>
+        {{- end -}}
+        <p class="filter-empty" data-filter-empty hidden>{{ i18n "filter_empty" | default "No publications match these filters." }}</p>
+      </div>
+    {{- end -}}
+    <div class="item-list">
+      {{- range $pages -}}
+        {{ partial "collection-item.html" (dict "page" . "level" 2 "showActions" false "showBadges" false) }}
+      {{- end -}}
+    </div>
+  </div>
+</div>
+{{ end }}

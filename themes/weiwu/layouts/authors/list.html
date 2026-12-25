@@ -1,0 +1,21 @@
+{{ define "main" }}
+  {{- if .File -}}
+    <div class="profile-page">
+      {{ partial "profile-hero.html" . }}
+      <div class="container about-card-wrap">
+        {{ partial "profile-about-card.html" . }}
+      </div>
+      <div class="container">
+        {{ partial "author-latest.html" . }}
+      </div>
+    </div>
+  {{- end -}}
+  {{- if not .File -}}
+    <div class="container author-page">
+      <header class="page-header">
+        <h1 class="page-title">{{ .Title }}</h1>
+      </header>
+      {{ partial "author-latest.html" . }}
+    </div>
+  {{- end -}}
+{{ end }}

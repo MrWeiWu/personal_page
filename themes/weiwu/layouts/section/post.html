@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ partial "page-hero.html" (dict "page" . "variant" "section") }}
+<div class="page-sheet-wrap">
+  <div class="container page-list-container">
+    <div class="item-list">
+      {{- range .Pages.ByDate.Reverse -}}
+        {{ partial "collection-item.html" (dict "page" . "level" 2) }}
+      {{- end -}}
+    </div>
+  </div>
+</div>
+{{ end }}

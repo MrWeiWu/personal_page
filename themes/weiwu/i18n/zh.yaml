@@ -1,0 +1,221 @@
+- id: skip_to_content
+  translation: 跳到主要内容
+
+- id: search
+  translation: 搜索
+
+- id: search_placeholder
+  translation: 搜索...
+
+- id: search_no_results
+  translation: 没有找到结果。
+
+- id: search_results
+  translation: 搜索结果
+
+- id: close
+  translation: 关闭
+
+- id: menu
+  translation: 菜单
+
+- id: languages
+  translation: 语言
+
+- id: interests
+  translation: 研究方向
+
+- id: education
+  translation: 教育经历
+
+- id: latest
+  translation: 最新
+
+- id: abstract
+  translation: 摘要
+
+- id: publication_type
+  translation: 类型
+
+- id: publication
+  translation: 期刊
+
+- id: authors
+  translation: 作者
+
+- id: tags
+  translation: 标签
+
+- id: tag
+  translation: 标签
+
+- id: minute_read
+  translation: 分钟阅读时长
+
+- id: btn_pdf
+  translation: PDF
+
+- id: btn_doi
+  translation: DOI
+
+- id: home
+  translation: 首页
+
+- id: citation
+  translation: 引用信息
+
+- id: copy
+  translation: 复制
+
+- id: copied
+  translation: 已复制
+
+- id: publications
+  translation: 论文
+
+- id: writing
+  translation: 文章
+
+- id: page_not_found
+  translation: 页面不存在
+
+- id: page_not_found_message
+  translation: 这一页不在这里。可能已经搬家或被删除了。
+
+- id: pub_type_preprint
+  translation: 预印本
+
+- id: pub_type_article_journal
+  translation: 期刊论文
+
+- id: pub_type_review
+  translation: 综述
+
+- id: pub_type_book
+  translation: 书籍
+
+- id: pub_type_conference_paper
+  translation: 会议论文
+
+- id: pub_type_thesis
+  translation: 学位论文
+
+- id: pub_type_report
+  translation: 报告
+
+- id: search_type_post
+  translation: 文章
+
+- id: search_type_publication
+  translation: 论文
+
+- id: search_type_authors
+  translation: 作者
+
+- id: search_type_page
+  translation: 页面
+
+- id: about
+  translation: 关于
+
+- id: since
+  translation: 始于
+
+- id: filter_type
+  translation: 类型
+
+- id: filter_year
+  translation: 年份
+
+- id: all
+  translation: 全部
+
+- id: filter_empty
+  translation: 没有符合筛选条件的论文。
+
+- id: toc
+  translation: 本页目录
+
+- id: post_navigation
+  translation: 文章导航
+
+- id: previous
+  translation: 上一篇
+
+- id: next
+  translation: 下一篇
+
+- id: back_to_top
+  translation: 回到顶部
+
+- id: email
+  translation: 邮箱
+
+- id: citations
+  translation: 引用
+
+- id: h_index
+  translation: h 指数
+
+- id: i10_index
+  translation: i10 指数
+
+- id: google_scholar
+  translation: 谷歌学术
+
+- id: openalex
+  translation: OpenAlex
+
+- id: updated
+  translation: 更新于
+
+- id: scholar
+  translation: 学术指标
+
+- id: data_source_label
+  translation: "数据来源："
+
+- id: archive
+  translation: 归档
+
+- id: essays
+  translation: 篇文章
+
+- id: essay
+  translation: 随笔
+
+- id: breadcrumb
+  translation: 面包屑
+
+- id: details
+  translation: 详情
+
+- id: download_pdf
+  translation: 下载 PDF
+
+- id: date
+  translation: 日期
+
+- id: not_found_log
+  translation: "404"
+
+- id: not_found_log_title
+  translation: 这个阱里没有东西
+
+- id: not_found_body
+  translation: 你要找的页面可能已经搬家或被删除了。首页还在原地。
+
+- id: not_found_body_2
+  translation: 也可以去看看论文。
+
+- id: return_home
+  translation: 返回首页
+
+- id: browse_publications
+  translation: 浏览论文
+
+- id: footer_explore
+  translation: 探索
+
+- id: footer_connect
+  translation: 联系

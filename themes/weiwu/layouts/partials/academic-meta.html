@@ -1,0 +1,166 @@
+{{- $page := . -}}
+{{- $profile := false -}}
+{{- range where site.Pages "Section" "authors" -}}
+  {{- if .Params.superuser -}}
+    {{- $profile = . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $personId := printf "%s#person" site.Home.Permalink -}}
+{{- $sameAs := slice -}}
+{{- $email := "" -}}
+{{- $avatar := "" -}}
+{{- $affiliations := slice -}}
+{{- $alumni := slice -}}
+{{- $interests := slice -}}
+{{- $jobTitle := "" -}}
+{{- $orcid := "" -}}
+{{- with $profile -}}
+  {{- $orcid = .Params.orcid | default "" -}}
+  {{- with .Params.role -}}
+    {{- $jobTitle = . | markdownify | plainify -}}
+  {{- end -}}
+  {{- with .Resources.GetMatch "avatar.*" -}}
+    {{- $avatar = .Permalink -}}
+  {{- end -}}
+  {{- with .Params.organizations -}}
+    {{- range . -}}
+      {{- $affiliations = $affiliations | append (dict "@type" "Organization" "name" .name "url" .url) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with .Params.education -}}
+    {{- with .courses -}}
+      {{- range . -}}
+        {{- $alumni = $alumni | append (dict "@type" "EducationalOrganization" "name" .institution) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with .Params.interests -}}
+    {{- $interests = . -}}
+  {{- end -}}
+  {{- with .Params.social -}}
+    {{- range . -}}
+      {{- $link := .link | default "" -}}
+      {{- if and $link (not (strings.HasPrefix $link "mailto:")) (ne .icon "cv") -}}
+        {{- $sameAs = $sameAs | append $link -}}
+      {{- end -}}
+      {{- if eq .icon "envelope" -}}
+        {{- $email = replaceRE "^mailto:" "" $link -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $orcid -}}
+  {{- $sameAs = $sameAs | append (printf "https://orcid.org/%s" .) -}}
+{{- end -}}
+{{- $sameAs = $sameAs | uniq -}}
+
+{{- $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "@id" $personId
+  "name" site.Title
+  "url" site.Home.Permalink
+  "description" (site.Params.description | default "")
+-}}
+{{- with $jobTitle -}}{{- $person = merge $person (dict "jobTitle" .) -}}{{- end -}}
+{{- with $email -}}{{- $person = merge $person (dict "email" .) -}}{{- end -}}
+{{- with $avatar -}}{{- $person = merge $person (dict "image" .) -}}{{- end -}}
+{{- with $affiliations -}}{{- $person = merge $person (dict "affiliation" .) -}}{{- end -}}
+{{- with $alumni -}}{{- $person = merge $person (dict "alumniOf" .) -}}{{- end -}}
+{{- with $interests -}}{{- $person = merge $person (dict "knowsAbout" .) -}}{{- end -}}
+{{- with $sameAs -}}{{- $person = merge $person (dict "sameAs" .) -}}{{- end -}}
+{{- with $orcid -}}{{- $person = merge $person (dict "identifier" (dict "@type" "PropertyValue" "propertyID" "ORCID" "value" .)) -}}{{- end -}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+
+{{- if and .IsPage (eq .Section "publication") -}}
+  {{- $publication := .Params.publication | default "" -}}
+  {{- $journal := replaceRE "^\\*([^*]+)\\*.*$" "$1" $publication -}}
+  {{- $rest := replaceRE "^\\*[^*]+\\*\\s*" "" $publication -}}
+  {{- $volume := "" -}}
+  {{- with findRE "^[0-9]+" $rest -}}{{- $volume = index . 0 -}}{{- end -}}
+  {{- $issue := "" -}}
+  {{- with findRE "\\(([0-9]+)\\)" $rest -}}{{- $issue = replaceRE "[()]" "" (index . 0) -}}{{- end -}}
+  {{- $firstpage := "" -}}
+  {{- with findRE ",\\s*([A-Za-z0-9]+)" $rest -}}{{- $firstpage = replaceRE "^,\\s*" "" (index . 0) -}}{{- end -}}
+  {{- $isArxiv := strings.HasPrefix $journal "arXiv" -}}
+  {{- $journalTitle := cond $isArxiv "arXiv" $journal -}}
+  {{- $arxivId := cond $isArxiv (replaceRE "^arXiv:" "" $journal) "" -}}
+  {{- $authors := .Params.authors | default slice -}}
+  {{- $pdfUrl := .Params.url_pdf | default "" -}}
+  {{- $isPdf := and $pdfUrl (or (strings.Contains $pdfUrl ".pdf") (strings.Contains $pdfUrl "/pdf/") (strings.Contains $pdfUrl "arxiv.org/pdf")) -}}
+  {{- $tagList := .Params.tags | default slice -}}
+  {{- $citationCount := -1 -}}
+  {{- with hugo.Data.metrics -}}
+    {{- range .works -}}
+      {{- if and $page.Params.doi (eq .doi $page.Params.doi) -}}{{- $citationCount = .cited_by_count -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  <meta name="citation_title" content="{{ .Title }}">
+  {{- range $authors -}}
+    <meta name="citation_author" content="{{ . }}">
+  {{- end -}}
+  <meta name="citation_publication_date" content="{{ .Date.Format "2006/01/02" }}">
+  {{- with $journalTitle -}}<meta name="citation_journal_title" content="{{ . }}">{{- end -}}
+  {{- with $volume -}}<meta name="citation_volume" content="{{ . }}">{{- end -}}
+  {{- with $issue -}}<meta name="citation_issue" content="{{ . }}">{{- end -}}
+  {{- with $firstpage -}}<meta name="citation_firstpage" content="{{ . }}">{{- end -}}
+  {{- with .Params.doi -}}<meta name="citation_doi" content="{{ . }}">{{- end -}}
+  <meta name="citation_url" content="{{ .Permalink }}">
+  <meta name="citation_abstract_html_url" content="{{ .Permalink }}">
+  {{- if $isPdf -}}<meta name="citation_pdf_url" content="{{ $pdfUrl }}">{{- end -}}
+  {{- with $arxivId -}}<meta name="citation_arxiv_id" content="{{ . }}">{{- end -}}
+  {{- with .Params.abstract -}}<meta name="citation_abstract" content="{{ . | plainify | replaceRE "\\s+" " " }}">{{- end -}}
+  {{- range $tagList -}}<meta name="citation_keywords" content="{{ . }}">{{- end -}}
+
+  {{- $articleAuthors := slice -}}
+  {{- range $authors -}}
+    {{- if eq . "Wei Wu" -}}
+      {{- $articleAuthors = $articleAuthors | append (dict "@type" "Person" "@id" $personId "name" .) -}}
+    {{- else -}}
+      {{- $articleAuthors = $articleAuthors | append (dict "@type" "Person" "name" .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $article := dict
+    "@context" "https://schema.org"
+    "@type" "ScholarlyArticle"
+    "headline" .Title
+    "name" .Title
+    "author" $articleAuthors
+    "datePublished" (.Date.Format "2006-01-02")
+    "isPartOf" (dict "@type" "Periodical" "name" $journalTitle)
+    "url" .Permalink
+    "description" (.Params.abstract | default .Summary | plainify)
+    "inLanguage" (.Language.Locale | default .Language.Lang)
+  -}}
+  {{- with .Params.doi -}}
+    {{- $article = merge $article (dict "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" .) "sameAs" (printf "https://doi.org/%s" .)) -}}
+  {{- end -}}
+  {{- with $volume -}}{{- $article = merge $article (dict "volumeNumber" .) -}}{{- end -}}
+  {{- with $issue -}}{{- $article = merge $article (dict "issueNumber" .) -}}{{- end -}}
+  {{- with $firstpage -}}{{- $article = merge $article (dict "pageStart" .) -}}{{- end -}}
+  {{- with $tagList -}}{{- $article = merge $article (dict "keywords" .) -}}{{- end -}}
+  {{- if ge $citationCount 0 -}}{{- $article = merge $article (dict "citationCount" $citationCount) -}}{{- end -}}
+  {{- with .Resources.GetMatch "featured.*" -}}{{- $article = merge $article (dict "image" .Permalink) -}}{{- end -}}
+  <script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
+{{- end -}}
+
+{{- if and .IsPage (eq .Section "post") -}}
+  {{- $post := dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "name" .Title
+    "author" (dict "@type" "Person" "@id" $personId "name" site.Title)
+    "publisher" (dict "@type" "Organization" "name" site.Title "url" site.Home.Permalink)
+    "datePublished" (.Date.Format "2006-01-02")
+    "dateModified" (.Lastmod.Format "2006-01-02")
+    "url" .Permalink
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "description" (.Summary | plainify)
+    "inLanguage" (.Language.Locale | default .Language.Lang)
+  -}}
+  {{- with .Resources.GetMatch "featured.*" -}}{{- $post = merge $post (dict "image" .Permalink) -}}{{- end -}}
+  <script type="application/ld+json">{{ $post | jsonify | safeJS }}</script>
+{{- end -}}

@@ -1,0 +1,7 @@
+{{- $date := .date -}}
+{{- $format := .format | default "full" -}}
+{{- if eq $format "month" -}}
+  {{- $date | time.Format (site.Params.locale.month_year_format | default "January 2006") -}}
+{{- else -}}
+  {{- $date | time.Format (site.Params.locale.date_format | default ":date_medium") -}}
+{{- end -}}

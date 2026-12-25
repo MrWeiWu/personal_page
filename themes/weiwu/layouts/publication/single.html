@@ -1,0 +1,95 @@
+{{ define "main" }}
+{{- $doi := .Params.doi -}}
+{{- $citations := -1 -}}
+{{- $openalexWork := "" -}}
+{{- with hugo.Data.metrics -}}
+  {{- range .works -}}
+    {{- if and $doi (eq .doi $doi) -}}
+      {{- $citations = .cited_by_count -}}
+      {{- $openalexWork = .openalex_id -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{ partial "page-hero.html" (dict "page" . "variant" "publication") }}
+<div class="page-sheet-wrap">
+  <div class="container">
+    <div class="publication-layout">
+      <article class="publication publication-sheet">
+        {{- with .Params.abstract -}}
+          <section class="sheet-section">
+            <h2>{{ i18n "abstract" | default "Abstract" }}</h2>
+            <div class="publication-abstract prose">{{ . | markdownify }}</div>
+          </section>
+        {{- end -}}
+        {{- with .Content -}}
+          <div class="article-content prose">{{ . }}</div>
+        {{- end -}}
+        {{ partial "author-cards.html" . }}
+      </article>
+      <aside class="publication-sidebar">
+        <section class="sidebar-card">
+          <p class="eyebrow">{{ i18n "details" | default "Details" }}</p>
+          <dl class="meta-list">
+            {{- with .Params.publication -}}
+              <div>
+                <dt>{{ i18n "publication" | default "Publication" }}</dt>
+                <dd>{{ . | markdownify }}</dd>
+              </div>
+            {{- end -}}
+            {{- with .Params.publication_types -}}
+              <div>
+                <dt>{{ i18n "publication_type" | default "Type" }}</dt>
+                <dd>
+                  {{- range $i, $type := . -}}
+                    {{- if $i }}, {{ end -}}
+                    {{ partial "pub-type.html" $type }}
+                  {{- end -}}
+                </dd>
+              </div>
+            {{- end -}}
+            <div>
+              <dt>{{ i18n "date" | default "Date" }}</dt>
+              <dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "date" .Date "format" "month") }}</time></dd>
+            </div>
+            {{- with .Params.doi -}}
+              <div>
+                <dt>DOI</dt>
+                <dd><a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ . }}</a></dd>
+              </div>
+            {{- end -}}
+            {{- if ge $citations 0 -}}
+              <div>
+                <dt>{{ i18n "citations" | default "Citations" }}</dt>
+                <dd>
+                  {{- if $openalexWork -}}
+                    <a href="{{ $openalexWork }}" target="_blank" rel="noopener">{{ $citations }}</a>
+                  {{- else -}}
+                    {{ $citations }}
+                  {{- end -}}
+                </dd>
+              </div>
+            {{- end -}}
+          </dl>
+          {{- $pdfUrl := .Params.url_pdf -}}
+          {{- $isPdf := and $pdfUrl (or (strings.Contains $pdfUrl ".pdf") (strings.Contains $pdfUrl "/pdf/") (strings.Contains $pdfUrl "arxiv.org/pdf")) -}}
+          {{- if and $pdfUrl $isPdf -}}
+            <div class="detail-actions">
+              <a href="{{ $pdfUrl }}" target="_blank" rel="noopener">{{ i18n "download_pdf" | default "Download PDF" }}</a>
+            </div>
+          {{- end -}}
+        </section>
+        {{- with .GetTerms "tags" -}}
+          <section class="sidebar-card">
+            <p class="eyebrow">{{ i18n "tags" | default "Tags" }}</p>
+            <ul class="tag-list">
+              {{- range . -}}
+                <li><a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+              {{- end -}}
+            </ul>
+          </section>
+        {{- end -}}
+      </aside>
+    </div>
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ partial "page-hero.html" (dict "page" . "variant" "page") }}
+<div class="page-sheet-wrap">
+  <div class="page-list-container">
+    <article class="article-layout">
+      <div class="article-card">
+        <div class="article-content prose">{{ .Content }}</div>
+      </div>
+    </article>
+  </div>
+</div>
+{{ end }}

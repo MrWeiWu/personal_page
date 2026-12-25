@@ -1,0 +1,11 @@
+{{- $pages := where .Pages "Kind" "page" -}}
+{{- with $pages -}}
+  <div class="author-latest">
+    <h2>{{ i18n "latest" | default "Latest" }}</h2>
+    <div class="item-list">
+      {{- range first 5 (.ByDate.Reverse) -}}
+        {{ partial "collection-item.html" (dict "page" . "level" 3) }}
+      {{- end -}}
+    </div>
+  </div>
+{{- end -}}

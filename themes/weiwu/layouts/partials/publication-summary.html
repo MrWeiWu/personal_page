@@ -1,0 +1,50 @@
+{{- $page := .page -}}
+{{- $level := .level | default 2 -}}
+{{- $showActions := .showActions -}}
+{{- $showBadges := ne .showBadges false -}}
+{{- $types := $page.Params.publication_types | default slice -}}
+{{- $summary := $page.Params.abstract -}}
+{{- if not $summary -}}
+  {{- $summary = $page.Summary -}}
+{{- end -}}
+{{- $doi := $page.Params.doi -}}
+{{- $citations := -1 -}}
+{{- with hugo.Data.metrics -}}
+  {{- range .works -}}
+    {{- if and $doi (eq .doi $doi) -}}
+      {{- $citations = .cited_by_count -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<article
+  class="item pub-item"
+  data-pub-year="{{ $page.Date.Format "2006" }}"
+  data-pub-types="{{ delimit $types "," }}"
+>
+  <div class="pub-content">
+    {{- if and $showBadges (or $types (ge $citations 0)) -}}
+      <div class="pub-badges">
+        {{- range $types -}}
+          <span class="pub-badge">{{ partial "pub-type.html" . }}</span>
+        {{- end -}}
+        {{- if ge $citations 0 -}}
+          <span class="pub-badge pub-badge--citations">{{ $citations }} {{ i18n "citations" | default "Citations" }}</span>
+        {{- end -}}
+      </div>
+    {{- end -}}
+    <h{{ $level }} class="item-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h{{ $level }}>
+    {{- with $summary -}}
+      <div class="item-summary">{{ . | markdownify | plainify }}</div>
+    {{- end -}}
+    <div class="item-meta">
+      {{- $terms := $page.GetTerms "authors" -}}
+      {{- if $terms -}}
+        <span>{{ partial "author-links.html" $page }}</span>
+      {{- end -}}
+    </div>
+    {{- if $showActions -}}
+      <div class="pub-actions">{{ partial "publication-actions.html" $page }}</div>
+    {{- end -}}
+  </div>
+  {{ partial "publication-thumb.html" $page }}
+</article>

@@ -1,0 +1,46 @@
+{{- $page := . -}}
+{{- if or $page.Params.interests $page.Params.education hugo.Data.metrics -}}
+  <div class="profile-details">
+    {{- with $page.Params.interests -}}
+      <div class="details-col">
+        <h3 class="section-subheading">{{ i18n "interests" | default "Research Interests" }}</h3>
+        <ul class="interest-list">
+          {{- range . -}}
+            <li>{{ . | markdownify }}</li>
+          {{- end -}}
+        </ul>
+      </div>
+    {{- end -}}
+    {{- with $page.Params.education -}}
+      {{- with .courses -}}
+        <div class="details-col">
+          <h3 class="section-subheading">{{ i18n "education" | default "Education" }}</h3>
+          <ul class="education-list timeline">
+            {{- range . -}}
+              <li>
+                <p class="course">{{ .course }}</p>
+                <p class="institution">{{ .institution }}</p>
+                {{- with .year -}}<p class="institution">{{ . }}</p>{{- end -}}
+              </li>
+            {{- end -}}
+          </ul>
+        </div>
+      {{- end -}}
+    {{- end -}}
+    {{- with hugo.Data.metrics -}}
+      <div class="details-col">
+        <h3 class="section-subheading">{{ i18n "scholar" | default "Scholar" }}</h3>
+        <dl class="scholar-stats">
+          <div><dt>{{ i18n "publications" | default "Publications" }}</dt><dd>{{ .works_count }}</dd></div>
+          <div><dt>{{ i18n "citations" | default "Citations" }}</dt><dd>{{ .cited_by_count }}</dd></div>
+          <div><dt>{{ i18n "h_index" | default "h-index" }}</dt><dd>{{ .h_index }}</dd></div>
+          <div><dt>{{ i18n "i10_index" | default "i10-index" }}</dt><dd>{{ .i10_index }}</dd></div>
+        </dl>
+        <p class="scholar-source">
+          <span>{{ i18n "data_source_label" | default "Data source:" }}</span>
+          <a href="{{ .openalex_author | default "https://openalex.org" }}" target="_blank" rel="noopener">{{ i18n "openalex" | default "OpenAlex" }}</a>
+        </p>
+      </div>
+    {{- end -}}
+  </div>
+{{- end -}}

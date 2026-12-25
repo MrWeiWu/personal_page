@@ -1,0 +1,5 @@
+{{- $terms := .GetTerms "authors" -}}
+{{- range $i, $term := $terms -}}
+  {{- if $i }}, {{ end -}}
+  <a href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a>
+{{- end -}}

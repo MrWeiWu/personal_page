@@ -1,0 +1,13 @@
+{{- $page := . -}}
+{{- with $page.Resources.GetMatch "avatar.*" -}}
+  {{- $img := .Fill "72x72 Center" -}}
+  {{- $img = $img.Process "webp" -}}
+  <img class="avatar" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $page.Title }}" loading="lazy">
+{{- end -}}
+<div>
+  <p class="author-name"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></p>
+  {{- with $page.Params.role -}}
+    <p class="author-role">{{ . | markdownify }}</p>
+  {{- end -}}
+  {{ partial "social-links.html" $page }}
+</div>
