@@ -1045,6 +1045,7 @@ button {
   justify-content: flex-end;
   gap: 0.55rem;
   align-self: center;
+  margin-left: auto;
 }
 
 .footer-badge {
@@ -2573,13 +2574,4 @@ dialog.dialog::backdrop {
     gap: 1.25rem;
   }
 
-  .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .footer-badges {
-    align-self: flex-end;
-    justify-content: flex-end;
-  }
 }
