@@ -7,7 +7,7 @@
 [![Built with Hugo](https://img.shields.io/badge/Built%20with-Hugo-FF4088?logo=hugo&logoColor=white)](https://gohugo.io/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Language: English | 中文](https://img.shields.io/badge/Language-English%20%7C%20%E4%B8%AD%E6%96%87-4C51BF)](https://weiwu.org/)
-[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded-large.svg)](https://github.com/delip/declauded)
 
 **English** | [简体中文](README.zh-CN.md)
 

@@ -19,7 +19,7 @@ journal, and publisher rules and are not licensed under either site license.
 Icon sources and licenses are documented in
 [themes/weiwu/assets/icons/NOTICE.md](themes/weiwu/assets/icons/NOTICE.md).
 
-The footer icon and README badge are from
+The footer badge and README badge use the `declauded-large.svg` asset from
 [delip/declauded](https://github.com/delip/declauded) by Delip Rao, used under
 the MIT + NO CLAUDE License (MITNC-1.0). A copy of that license is included at
 [static/badges/declauded/LICENSE.md](static/badges/declauded/LICENSE.md).
